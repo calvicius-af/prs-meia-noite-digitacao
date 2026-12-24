@@ -1,0 +1,4 @@
+# Históricos exportados podem conter alcunhas e resultados.
+*.json
+.DS_Store
+Thumbs.db
