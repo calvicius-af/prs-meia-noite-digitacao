@@ -24,9 +24,24 @@ O jogo indica o dedo recomendado pela posição da tecla. Não consegue detetar 
 
 ## Privacidade e cópias de segurança
 
-O jogo guarda perfis e resultados no armazenamento local do navegador, no dispositivo utilizado. Não inclui contas, envio de resultados para um servidor ou ferramentas de análise. Usa uma alcunha em vez de dados pessoais. O ficheiro JSON exportado contém os perfis e respetivos resultados, pelo que deve ser partilhado com cuidado.
+O jogo guarda perfis e resultados no armazenamento local do navegador, no dispositivo utilizado. Não inclui contas, envio de resultados para um servidor ou ferramentas de análise. Usa uma alcunha em vez de dados pessoais.
+
+Para cada perfil, ficam guardados:
+
+1. A alcunha, as preferências e o progresso no jogo.
+2. A data, a hora e o resultado de cada sessão.
+3. Os acertos e erros por tecla e por par de letras.
+4. O ritmo de escrita, incluindo o momento de cada acerto na última travessia de cada sala.
+
+O jogo não guarda o texto livre que alguém escreva. O ficheiro JSON exportado contém todos estes dados, de todos os perfis, pelo que deve ser partilhado com cuidado.
+
+Quem usar o mesmo navegador e a mesma conta do computador pode ver todos os perfis. Em **Perfis locais**, usa **Apagar este perfil** ou **Apagar tudo** para remover os dados desse navegador. Os ficheiros já exportados têm de ser apagados à parte. Apagar o `index.html` não apaga o histórico.
+
+A página inclui uma política de segurança (Content Security Policy) que indica ao navegador para bloquear pedidos de rede e recursos externos. Se o histórico guardado não puder ser lido, o jogo conserva uma cópia antes de gravar dados novos.
 
 Limpar os dados do navegador, usar outro navegador, outro dispositivo ou outro endereço pode impedir o acesso ao histórico anterior. Antes de mudar, usa **Perfis locais → Exportar .json** e importa a cópia no novo local. A importação acrescenta perfis, por isso evita importar repetidamente o mesmo ficheiro. Convém testar a persistência no equipamento da escola, especialmente quando as sessões são temporárias.
+
+Se publicares o jogo no GitHub Pages, outras páginas da mesma conta partilham o endereço `github.io` e podem conseguir ler estes dados. Para utilização por crianças, recomenda-se a versão descarregada.
 
 Ao usar uma versão publicada, o navegador comunica com o alojamento para descarregar os ficheiros. O GitHub pode registar informação técnica dessas visitas segundo as suas próprias políticas. O funcionamento e a conservação dos dados locais dependem também das configurações do navegador e do dispositivo.
 

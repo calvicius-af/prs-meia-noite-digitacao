@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-PT"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="pt-PT"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,"><title>Meia-Noite · O minuto perdido</title>
 <style>
 *{box-sizing:border-box} :root{--ink:#172a42;--soft:#51657a;--line:#d5dfe6;--sea:#006f68;--hot:#fa603b}
@@ -710,9 +710,23 @@ haloAt(ctx,cx,cy,29,tint+'9c',tint+'00');haloAt(ctx,cx,cy,9,'#ffffb078',tint+'00
 if(P().light>=0){box(ctx,tint,cx-1,cy-3,3,5);box(ctx,'#fff9ee',cx,cy-1,1,3)}
 frame=requestAnimationFrame(paint)}
 const fresh=()=>({stars:L.map(()=>0),name:'',skin:0,keys:{},runs:[],echo:{},chase:false,title:-1,legacy:[],legacyStars:[]}),storage='meianoite.pt.6';
-let data={version:3,players:[fresh()],active:0,sound:true,mac:/Mac/.test(navigator.platform)};
+// Todas as chaves do jogo começam por storagePrefix, para que "Apagar tudo" não deixe cópias.
+const storagePrefix='meianoite.',olderStorage=['meianoite.pt.5','meianoite.pt.4','meianoite.pt.3','meianoite.pt.2'],unreadablePrefix='meianoite.ilegivel.';
+const emptyData=()=>({version:3,players:[fresh()],active:0,sound:true,mac:/Mac/.test(navigator.platform)});
+let data=emptyData(),loadWarning='',saveBlocked=false;
 function P(){return data.players[data.active]}
-function save(){try{localStorage.setItem(storage,JSON.stringify(data));$('warning').textContent=''}catch{$('warning').textContent='Não foi possível guardar. Exporta o histórico antes de sair.'}}
+function save(){
+if(saveBlocked){$('warning').textContent=loadWarning;return false}
+try{localStorage.setItem(storage,JSON.stringify(data));$('warning').textContent=loadWarning;return true}
+catch{$('warning').textContent='Não foi possível guardar. Exporta o histórico antes de sair.';return false}}
+function storedKeys(prefix){try{return Object.keys(localStorage).filter(k=>k.startsWith(prefix))}catch{return []}}
+// Guarda o texto original antes que uma gravação o substitua. Sem cópia, o jogo não grava.
+function keepUnreadable(text){
+try{
+if(!storedKeys(unreadablePrefix).some(k=>localStorage.getItem(k)===text))localStorage.setItem(unreadablePrefix+Date.now(),text);
+loadWarning='Não foi possível ler o histórico anterior. Ficou guardada uma cópia, que podes descarregar em Perfis.'
+}catch{saveBlocked=true;loadWarning='Não foi possível ler o histórico anterior nem criar uma cópia. O jogo não vai gravar para não o apagar.'}
+$('warning').textContent=loadWarning}
 let keys={},codes={},fingers={},dead={'´':'\u0301','`':'\u0300','~':'\u0303','^':'\u0302'};
 const colors=['#ffdcd8','#ffeabd','#d6f1dc','#cfe6fd','#e4e9ef','#e4e9ef','#dddfff','#c8efed','#ffe7c2','#f7dcea'];
 const names=['mindinho','anelar','médio','indicador','polegar'];
@@ -748,7 +762,7 @@ svg+='<path transform="'+(right?'translate(146 0) scale(-1 1)':'')+'" d="M4 88 Q
 $(right?'right':'left').innerHTML=svg+(right?'Mão direita':'Mão esquerda')}
 const combos={};for(let a of Object.keys(dead))for(let v of 'aeiouAEIOU'){let c=(v+dead[a]).normalize('NFC');if(c.length==1)combos[c]=[a,v]}
 const label=c=>c==' '?'Espaço':c=='\n'?'Enter':c;
-function escapeText(s){return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}
+function escapeText(s){return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')}
 let level=0,mode='',line='',pos=0,miss=0,streak=0,best=0,elapsed=0,start=null,stage=0,shifts=new Set(),pending=null,finished=false,mutedTimer;
 let ghost=null,marks=[],hunt=false,prior=0;
 const nick=i=>data.players[i].name||'Perfil '+(i+1);
@@ -1188,12 +1202,27 @@ openBox('Estatísticas · '+escapeText(nick(data.active)),'<p>'+runs.length+' se
 '<h3>Por tecla e combinação</h3><small>Escolhe uma tecla para a treinar. Cada erro conta para o caráter pedido, incluindo tentativas interrompidas.</small><table><tr><th>Alvo</th><th>Acertos</th><th>Erros</th><th>Precisão</th></tr>'+rows.map(([k,[a,b]])=>'<tr><td><button style="padding:4px 8px" onclick="practice(6,String.fromCharCode('+k.charCodeAt(0)+'))">'+escapeText(combos[k]?combos[k].join(' → ')+' = '+k:label(k))+'</button></td><td>'+a+'</td><td>'+b+'</td><td>'+Math.floor(100*a/(a+b))+'%</td></tr>').join('')+'</table><p>PPM significa palavras por minuto. Cada cinco carateres equivalem a uma palavra.</p><button onclick="profiles()">Perfis e histórico</button>')}
 function profiles(){
 let p=P();
-openBox('Perfis locais','<p>Ao mudar de perfil, começas uma nova tentativa.</p><div class="grid">'+data.players.map((a,i)=>'<button class="'+(i==data.active?'sel':'')+'" onclick="choose('+i+')"><span>'+ (i+1)+' · '+escapeText(nick(i))+'<br><small>'+a.stars.filter(Boolean).length+'/60 salas'+(a.title>=0?' · '+badges[a.title][0]:'')+'</small></span></button>').join('')+'<button onclick="choose(data.players.length)">+ Novo perfil</button></div><label for="alias">Alcunha deste perfil</label><div class="row"><input id="alias" maxlength="18" placeholder="Até 18 carateres"><button onclick="renamePlayer()">Guardar alcunha</button></div><p id="notice" role="status"></p><div style="display:flex;align-items:center;gap:15px;margin-top:12px"><canvas id="portrait" width="72" height="74" style="border-radius:11px;width:108px;flex-shrink:0;background:#312740"></canvas><div><h3 style="margin:0">Lume · Arquivo da mansão</h3><small>Na bolsa vão as plantas da casa, um pau de giz e as relíquias que recuperaste. A vela ajuda a encontrar as passagens.</small></div></div><h3>Colete de Lume</h3><div class="grid">'+['Âmbar','Turquesa','Coral','Violeta','Azul','Marfim'].map((a,i)=>'<button class="'+(p.skin==i?'sel':'')+'" onclick="skin('+i+')"><span style="background:'+fabrics[i]+';border:1px solid #444;border-radius:4px;width:17px;height:17px"></span>'+a+(p.skin==i?' ✓':'')+'</button>').join('')+'</div><button onclick="trophies()">Escolher título</button><h3>Histórico</h3><p>Os dados ficam neste navegador. O ficheiro inclui as alcunhas e todos os perfis. A importação acrescenta perfis. Também aceita o histórico do Salto e mantém os níveis antigos num arquivo separado.</p><div class="row"><button onclick="backup()">Exportar .json</button><button onclick="$(\'file\').click()">Importar .json</button></div><p id="result" role="status"></p>');
+openBox('Perfis locais','<p>Ao mudar de perfil, começas uma nova tentativa.</p><div class="grid">'+data.players.map((a,i)=>'<button class="'+(i==data.active?'sel':'')+'" onclick="choose('+i+')"><span>'+ (i+1)+' · '+escapeText(nick(i))+'<br><small>'+a.stars.filter(Boolean).length+'/60 salas'+(a.title>=0?' · '+badges[a.title][0]:'')+'</small></span></button>').join('')+'<button onclick="choose(data.players.length)">+ Novo perfil</button></div><label for="alias">Alcunha deste perfil</label><div class="row"><input id="alias" maxlength="18" placeholder="Até 18 carateres"><button onclick="renamePlayer()">Guardar alcunha</button></div><small>Inventa uma alcunha. Não uses o teu nome verdadeiro.</small><p id="notice" role="status"></p><div style="display:flex;align-items:center;gap:15px;margin-top:12px"><canvas id="portrait" width="72" height="74" style="border-radius:11px;width:108px;flex-shrink:0;background:#312740"></canvas><div><h3 style="margin:0">Lume · Arquivo da mansão</h3><small>Na bolsa vão as plantas da casa, um pau de giz e as relíquias que recuperaste. A vela ajuda a encontrar as passagens.</small></div></div><h3>Colete de Lume</h3><div class="grid">'+['Âmbar','Turquesa','Coral','Violeta','Azul','Marfim'].map((a,i)=>'<button class="'+(p.skin==i?'sel':'')+'" onclick="skin('+i+')"><span style="background:'+fabrics[i]+';border:1px solid #444;border-radius:4px;width:17px;height:17px"></span>'+a+(p.skin==i?' ✓':'')+'</button>').join('')+'</div><button onclick="trophies()">Escolher título</button><h3>Histórico</h3><p>Os dados ficam neste navegador e quem o usar pode vê-los. Incluem alcunhas, resultados, data e hora das sessões, erros por tecla e ritmo de escrita. O ficheiro exportado inclui todos os perfis. A importação acrescenta perfis. Também aceita o histórico do Salto e mantém os níveis antigos num arquivo separado.</p><div class="row"><button onclick="backup()">Exportar .json</button><button onclick="$(\'file\').click()">Importar .json</button>'+(storedKeys(unreadablePrefix).length?'<button onclick="downloadUnreadable()">Descarregar cópia ilegível</button>':'')+'</div><p id="result" role="status"></p><h3>Apagar dados</h3><div class="row"><button onclick="confirmDeleteProfile()">Apagar este perfil</button><button onclick="confirmDeleteAll()">Apagar tudo</button></div>');
 hero($('portrait').getContext('2d'),35,68,1);$('alias').value=p.name;$('alias').onkeydown=e=>{if(e.key=='Enter')renamePlayer()}}
 function choose(i){let adding=i==data.players.length;if(adding)data.players.push(fresh());data.active=i;save();begin();if(adding){profiles();$('alias').focus()}}
 function renamePlayer(){P().name=$('alias').value.trim();save();meters();profiles();$('notice').textContent='Alcunha guardada.'}
 function skin(i){let value=$('alias').value,offset=modal.scrollTop;P().skin=i;save();profiles();$('alias').value=value;modal.scrollTop=offset}
-function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='Meia-Noite-historico.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+function download(text,name){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+function backup(){download(JSON.stringify(data),'Meia-Noite-historico.json')}
+function downloadUnreadable(){storedKeys(unreadablePrefix).forEach((k,i)=>download(localStorage.getItem(k),'Meia-Noite-ilegivel-'+(i+1)+'.json'))}
+function confirmDeleteProfile(){
+openBox('Apagar este perfil?','<p>Vais apagar <b>'+escapeText(nick(data.active))+'</b> e todos os seus resultados neste navegador. Não é possível desfazer.</p><p>Os ficheiros .json já exportados não são apagados.'+(storedKeys(unreadablePrefix).length?' A cópia ilegível também não. Para a remover, usa Apagar tudo.':'')+'</p><div class="row"><button class="primary" onclick="profiles()">Cancelar</button><button onclick="backup()">Exportar .json</button><button onclick="deleteProfile()">Apagar perfil</button></div>')}
+function deleteProfile(){
+data.players.splice(data.active,1);if(!data.players.length)data.players.push(fresh());
+data.active=Math.min(data.active,data.players.length-1);
+let ok=save();if(ok)olderStorage.forEach(k=>localStorage.removeItem(k));
+begin();profiles();$('notice').textContent=ok?'Perfil apagado.':'Não foi possível apagar o perfil do armazenamento.'}
+function confirmDeleteAll(){
+openBox('Apagar tudo?','<p>Vais apagar os <b>'+data.players.length+'</b> perfis e todos os dados do jogo neste navegador. Não é possível desfazer.</p><p>Os ficheiros .json já exportados não são apagados.</p><div class="row"><button class="primary" onclick="profiles()">Cancelar</button><button onclick="backup()">Exportar .json</button><button onclick="deleteAll()">Apagar tudo</button></div>')}
+function deleteAll(){
+let ok=true;try{Object.keys(localStorage).filter(k=>k.startsWith(storagePrefix)).forEach(k=>localStorage.removeItem(k))}catch{ok=false}
+if(ok){data=emptyData();loadWarning='';saveBlocked=false;$('warning').textContent='';keyboard();audioButton();begin()}
+profiles();$('notice').textContent=ok?'Todos os dados do jogo foram apagados deste navegador.':'Não foi possível apagar os dados.'}
 function valid(d){
 let num=n=>Number.isSafeInteger(n)&&n>=0,flag=n=>typeof n=='boolean',old=d.version==1;
 function check(ok){if(!ok)throw Error('Formato inválido')}
@@ -1218,7 +1247,7 @@ for(let r of p.runs)if(r.foes!==undefined)check(indices(r.foes,9));
 check(starsOK(p.legacyStars));p.legacy.forEach(r=>history(r,true));return p});
 return {version:3,players,active:d.active,sound:d.sound,mac:d.mac}}
 $('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;e.target.value='';
-try{let d=valid(JSON.parse(await f.text()));data.players=data.players.concat(d.players);save();profiles();$('result').textContent='Perfis adicionados — '+d.players.length;$('result').scrollIntoView()}
+try{let d=valid(JSON.parse(await f.text()));data.players=data.players.concat(d.players);let ok=save();profiles();$('result').textContent=ok?'Perfis adicionados: '+d.players.length:'Os perfis foram lidos, mas não ficaram guardados neste navegador.';$('result').scrollIntoView()}
 catch{profiles();$('result').textContent='Ficheiro inválido. Escolhe uma cópia do histórico.';$('result').scrollIntoView()}};
 function platform(mac){data.mac=mac;keyboard();save();help()}
 function help(){
@@ -1254,6 +1283,13 @@ i++;$('sample').textContent=seq[i]||'✓';$('after').textContent=seq.slice(i+1).
 $('demo').textContent=i==4?'Quatro acertos! Mantém os olhos no ecrã.':(i%2?'Indicador direito · J':'Indicador esquerdo · F')}}
 
 keyboard();
-try{let saved=localStorage.getItem(storage)||localStorage.getItem("meianoite.pt.5")||localStorage.getItem("meianoite.pt.4")||localStorage.getItem("meianoite.pt.3")||localStorage.getItem("meianoite.pt.2");if(saved)data=valid(JSON.parse(saved))}catch{$('warning').textContent='Não foi possível ler o histórico local.'}
+let saved=null;
+try{saved=[storage,...olderStorage].map(k=>localStorage.getItem(k)).find(Boolean);if(saved)data=valid(JSON.parse(saved))}
+catch{if(saved)keepUnreadable(saved);else $('warning').textContent='Não foi possível ler o histórico local.'}
+// Outro separador gravou. Adota esses dados para não os substituir na próxima gravação.
+window.addEventListener('storage',e=>{
+if(e.key!==storage&&e.key!==null)return;
+try{data=e.newValue?valid(JSON.parse(e.newValue)):emptyData();keyboard();audioButton();begin()}
+catch{if(e.newValue)keepUnreadable(e.newValue)}});
 keyboard();audioButton();begin();fit();if(!$('warning').textContent)save();frame=requestAnimationFrame(paint);
 </script></html>
