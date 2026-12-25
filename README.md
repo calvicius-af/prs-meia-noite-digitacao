@@ -47,7 +47,18 @@ Ao usar uma versão publicada, o navegador comunica com o alojamento para descar
 
 ## Acessibilidade e cuidados
 
-As mãos e as teclas têm números além de cores. O modo Exploração permite praticar sem perseguição. Em **Som e aspeto**, podes ajustar o volume, desligar o som e escolher entre a moldura escura e a clara. O texto a escrever aparece sempre sobre fundo claro. Faz pausas e ajusta o tempo de prática ao conforto de quem joga. O jogo não substitui aconselhamento especializado.
+As mãos e as teclas têm números além de cores. O modo Exploração permite praticar sem perseguição. Em **Som e aspeto**, podes ajustar o volume, desligar o som e escolher entre a moldura escura e a clara. O texto a escrever aparece sempre sobre fundo claro.
+
+Em **Leitura e conforto**, cada perfil pode escolher:
+
+1. tamanho do texto, espaço e tipo de letra;
+2. mostrar só a palavra atual;
+3. esconder medidas ou dicas dos dedos;
+4. acalmar a cena, com menos movimento e decoração.
+
+As opções descrevem necessidades e não pedem nem guardam qualquer diagnóstico. Ficam no perfil e no histórico exportado. A primeira versão ainda não foi testada com crianças com dislexia ou outros perfis de neurodivergência. Os tipos de letra especiais são uma preferência possível, sem benefício geral demonstrado.
+
+Faz pausas e ajusta o tempo de prática ao conforto de quem joga. O jogo não substitui aconselhamento especializado.
 
 ## Reportar um problema
 
@@ -56,5 +67,7 @@ Abre um issue no repositório e indica o sistema operativo, o navegador, o esque
 ## Licença e origem
 
 O projeto é disponibilizado sob [CC0 1.0 Universal](LICENSE), relativamente aos direitos que quem o disponibiliza possa validamente renunciar ou licenciar. Pode ser usado, alterado e distribuído, incluindo para fins comerciais, sem obrigação de atribuição. É fornecido sem garantias, nos termos da licença e na medida permitida por lei. A CC0 não elimina direitos de terceiros nem obrigações legais que possam aplicar-se.
+
+Os três tipos de letra incluídos no jogo são uma exceção à CC0. Conservam a SIL Open Font License 1.1, com os [textos completos](docs/licencas).
 
 A [nota de direitos e recursos](docs/direitos.md) descreve a proveniência conhecida e os pontos que ainda precisam de confirmação. A [bibliografia](docs/referencias.md) reúne as fontes identificadas nas pesquisas. As referências a estudos não transferem direitos sobre os respetivos artigos.
