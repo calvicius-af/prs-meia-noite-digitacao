@@ -41,11 +41,11 @@ h1{font-size:27px}.tag{display:block;font-size:14px;font-weight:700;color:var(--
 .metric b{display:block;font-size:21px;line-height:1.25;font-variant-numeric:tabular-nums;white-space:nowrap}
 #switch{background:#ffcf70;color:#23162f;border-color:#b9782a;border-radius:20px;padding:7px 14px;font-size:14px}
 #switch:before{content:'◷';font-size:18px}#switch:after{content:'⌄'}#switch.hot{background:#ffd9e3;color:#7c1533;border-color:#c0476b}#switch.red{background:#822044;color:#fff;border-color:#e58aa6}
-#clue{width:100%;justify-content:flex-start;text-align:left;font:15px/1.35 var(--serif);padding:4px 0 8px;border:0;border-radius:6px}#clue:hover{text-decoration:underline}
+#clue{width:100%;min-height:36px;font:18px/1.35 var(--serif);text-align:center;padding:9px 14px 3px;border:0;border-radius:6px}#clue:hover{text-decoration:underline}#clue:focus-visible{outline-color:var(--focus-sheet);outline-offset:-3px}
 
 /* Cena e folha de escrita */
 .panel{border:3px solid var(--copper);border-radius:14px;overflow:hidden;background:var(--sheet);color:var(--ink);text-align:center}
-#stage,#sheet{position:relative}#scene{display:block;width:100%;height:var(--scene)}
+#stage,#sheet{position:relative}#scene{transition:filter .6s}#scene[data-step='0']{filter:brightness(.6)}#scene[data-step='1']{filter:brightness(.8)}#scene{display:block;width:100%;height:var(--scene)}
 #pace,#count,#toast{position:absolute;top:8px;background:#110d22ee;color:#fff;border:1px solid #ffffff66;border-radius:20px;padding:3px 11px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
 #pace{left:12px}#count{right:12px}#pace.danger{background:#981037}#toast{left:50%;transform:translateX(-50%);color:#ffd375}#toast:empty{display:none}
 #track{height:5px;background:#dfe3e8}#fill{height:100%;background:#d9822b;transition:width .15s}
@@ -57,7 +57,7 @@ h1{font-size:27px}.tag{display:block;font-size:14px;font-weight:700;color:var(--
 #capture{position:absolute;left:50%;bottom:1px;width:2px;height:2px;opacity:0;pointer-events:none}
 
 /* Teclado e mãos. A largura acompanha a altura disponível para caber sem deslocar. */
-#deck{display:grid;grid-template-columns:1fr 5.25fr 1fr;align-items:center;gap:1.6%;margin:14px auto 6px;max-width:min(100%,max(560px,calc((100vh - var(--scene) - 385px)*4.2)))}
+#deck{display:grid;grid-template-columns:1fr 5.25fr 1fr;align-items:center;gap:1.6%;margin:14px auto 6px;max-width:min(100%,max(560px,calc((100vh - var(--scene) - 392px)*4.2)))}
 .hand{text-align:center;font-size:13px;font-weight:650}.hand svg{display:block;width:100%;max-width:145px;margin:0 auto 6px}
 #keyboard{position:relative;aspect-ratio:3;container-type:inline-size}
 .key{position:absolute;display:flex;align-items:center;justify-content:center;padding:0 1.1cqw .7cqw 0;color:#23374c;background:var(--bg,#e6ebf0);border:1px solid #5d5470;border-radius:1cqw;box-shadow:0 .36cqw 0 #8e9db0;font-size:2cqw;font-weight:700;line-height:1}
@@ -84,6 +84,7 @@ details{border:1.5px solid var(--edge);border-radius:10px;margin:8px 0;padding:2
 .results{font-size:16px}.results b{display:block;font-size:22px;color:var(--accent)}.results small{display:block}
 table{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:10px}td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--edge)}td button{padding:4px 8px}
 .big{text-align:center;font-size:29px;font-weight:850;margin:15px 0;color:var(--accent)}.folio{display:flex;justify-content:space-between;font-size:14px;color:var(--accent);margin-top:12px}
+.tale{font:17px/1.55 var(--serif)}dialog .tale p{color:var(--ink);margin:0 0 10px}.tale small{font-family:system-ui}#prologue{padding-top:16px}
 blockquote,.demo{background:var(--tint);border-radius:10px}blockquote{margin:14px 0;padding:14px}.demo{padding:10px;text-align:center;font-weight:700}
 .trophy,.pagelet,.figure{background:var(--control);border:1.5px solid var(--edge);border-radius:12px;padding:12px}.trophy.won{border-color:var(--copper);border-width:2.5px}.trophy small{display:block;margin:4px 0}.trophy button{padding:5px 10px;font-size:13px}.trophy b,.pagelet b{color:var(--accent)}
 .summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}.figure b{display:block;font-size:24px;color:var(--accent)}
@@ -94,11 +95,11 @@ blockquote,.demo{background:var(--tint);border-radius:10px}blockquote{margin:14p
 kbd{background:#eee9fb;color:#433067;border-radius:6px;box-shadow:0 3px #8f83b5;padding:8px 11px;font:bold 17px monospace}.homeRow small{display:block;font:12px system-ui;color:inherit}.homeRow .anchor{background:#ffd471;text-decoration:underline;text-underline-offset:3px}.homeRow kbd:nth-child(4){margin-right:15px}
 
 /* Ecrãs baixos e estreitos */
-@media(max-height:720px) and (min-width:901px){.bar{min-height:54px}.top{margin:5px 0 0}h1{font-size:23px}#clue{padding:0 0 5px}#deck{margin-top:10px;max-width:min(100%,max(560px,calc((100vh - var(--scene) - 357px)*4.2)))}footer{margin:4px 0}}
+@media(max-height:720px) and (min-width:901px){.bar{min-height:54px}.top{margin:5px 0 0}h1{font-size:23px}#clue{padding:6px 14px 0;min-height:31px}#deck{margin-top:10px;max-width:min(100%,max(560px,calc((100vh - var(--scene) - 366px)*4.2)))}footer{margin:4px 0}}
 @media(max-width:1210px){nav button svg{display:none}nav button{padding:8px 7px}#user span{max-width:90px}}
-@media(max-width:900px){.bar{flex-wrap:wrap;padding:9px 0;gap:7px}nav{order:3;width:100%;justify-content:center;flex-wrap:wrap}#scene{height:clamp(110px,19vw,170px)}
+@media(max-width:900px){#clue{min-height:60px}.bar{flex-wrap:wrap;padding:9px 0;gap:7px}nav{order:3;width:100%;justify-content:center;flex-wrap:wrap}#scene{height:clamp(110px,19vw,170px)}
 .metrics{gap:14px}.metric svg{display:none}#deck{grid-template-columns:1fr 1fr;max-width:none}#keyboard{grid-column:1/3;grid-row:1}.hand svg{width:80px;margin:8px auto 4px}}
-@media(max-width:640px){.top{display:block}.metrics{justify-content:space-between;gap:8px;margin:8px 0}.metric b{font-size:16px}.logo{font-size:19px;gap:0}.logo canvas{width:37px;height:28px}#user small{display:none}nav button,footer button{font-size:13px;padding:7px 6px}
+@media(max-width:640px){#clue{font-size:16px}.top{display:block}.metrics{justify-content:space-between;gap:8px;margin:8px 0}.metric b{font-size:16px}.logo{font-size:19px;gap:0}.logo canvas{width:37px;height:28px}#user small{display:none}nav button,footer button{font-size:13px;padding:7px 6px}
 #steps6{font-size:12px;gap:3px}#hint{font-size:14px}#toast{top:34px;font-size:12px}dialog{padding:0 14px 16px}.grid:has(>:nth-child(3):last-child){grid-template-columns:1fr}.summary{grid-template-columns:1fr 1fr}.sceneCard{flex-direction:column}.homeRow{gap:3px}.homeRow kbd{padding:6px}.homeRow kbd:nth-child(4){margin-right:5px}.key i{font-size:8px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -114,10 +115,10 @@ kbd{background:#eee9fb;color:#433067;border-radius:6px;box-shadow:0 3px #8f83b5;
 <div class="metric" data-icon="speed"><div><b id="ppm">0</b><small>PPM</small></div></div>
 <div class="metric" data-icon="fire"><div><b id="combo">0</b><small>Sequência</small></div></div>
 </div></div>
-<button id="clue" title="Ver no diário"></button><section class="panel" onclick="focusGame()">
+<section class="panel" onclick="focusGame()">
 <div id="stage"><canvas id="scene" width="570" height="100" aria-label="Corredor da mansão"></canvas><div id="pace"></div><div id="count"></div><div id="toast"></div>
 <div id="track"><div id="fill"></div></div></div>
-<div id="sheet"><div id="steps6"></div><div id="prompt"></div><div id="hint" role="status"></div>
+<div id="sheet"><button id="clue" title="Ver no diário"></button><div id="steps6"></div><div id="prompt"></div><div id="hint" role="status"></div>
 <textarea id="capture" aria-label="Escreve a sequência indicada" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea></div>
 </section>
 <div id="deck"><div class="hand" id="left"></div><div id="keyboard"></div><div class="hand" id="right"></div></div>
@@ -144,68 +145,249 @@ sound:'M3 9h4l5-4v14l-5-4H3z M16 9q3 3 0 6 M19 6q6 6 0 12',mute:'M3 9h4l5-4v14l-
 function icon(k,s=18,c='currentColor'){return '<svg aria-hidden="true" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="'+c+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[k]+'"/></svg>'}
 document.querySelectorAll('[data-icon]').forEach(e=>{let k=e.dataset.icon;e.insertAdjacentHTML('afterbegin',icon(k,e.tagName=='DIV'?25:18,({target:'#008878',speed:'#436ed3',fire:'#ee5826'})[k]))});
 const wings=['Ala de entrada','Ala de serviço','Biblioteca','Jardim de inverno','Pátio das cavalariças','Observatório','Salão de baile','Torre do relógio','Cave e adega','Último piso'];
-const chapters=['Uma carta com a tua letra','O jantar que nunca arrefece','Uma frase a menos','O nível da água','Uma corrida sem regresso','O céu de há cem anos','O último par','A hora impossível','O que ficou debaixo de água','Depois da meia-noite'];
+const chapters=['Alguém bate do outro lado','O jantar interrompido','As perguntas certas','O nível da água','Trinta e três viagens','Uma voz com cem anos','A última nota','Uma hora que não existe','A criança da vela','Cem'];
+// Cada sala tem quatro passagens: antes de escrever, depois da 1.ª e da 2.ª etapas e ao abrir a porta.
 const story=[
-'O sino bate treze vezes. Uma carta cai pela ranhura da porta. «Lume, encontra o minuto que falta. Assinado, Lume.»',
-'No bolso de um casaco encontras um bilhete de comboio. A data é de amanhã. O destino é esta casa.',
-'Abres as duas portas ao mesmo tempo. Do outro lado de cada uma, vês a tua própria nuca.',
-'Há sessenta chaves. Cada uma tem um número e uma palavra gravada. A primeira diz «segundo».',
-'Um risco de giz acompanha os teus passos pelo rodapé. Ao fim de cada porta, cresce um traço.',
-'Já há seis traços. Percebes o recado. A casa guardou um segundo em cada divisão.',
-'O caldo ainda ferve. Uma colher escreve no vapor da cozinha «Não deixes apagar o lume».',
-'Na copa estão postos noventa e nove pratos. Na mesa das crianças, um lugar ficou vazio.',
-'A farinha cobre o chão. Um par de pegadas pequenas vai do forno até à parede.',
-'No fundo de uma lata de chá há um botão de madrepérola. Ainda tem um fio azul preso.',
-'No livro das compras, a última entrega foi de cem pães. Alguém levou um para a biblioteca.',
-'Um papel saiu do forno sem se queimar. «Inês, leva o pão e sobe. O rio já chegou à estrada.»',
-'Entre as páginas de um atlas há migalhas. A margem do rio está pintada a tinta azul.',
-'A ficha de Inês tem duas profissões. «Aprendiz de relojoaria» está a tinta. «Salvadora» está a lápis.',
-'Procuras «cheia» no índice. O livro fecha a boca com força e engole o número da página.',
-'Uma fita vermelha sai da lombada. Puxas devagar. O livro espirra uma fotografia.',
-'Inês está de pé junto ao relógio. Falta-lhe um botão no punho da camisa.',
-'No verso da fotografia, uma frase incompleta. «Parei a casa por um minuto para que…» A tinta escorre na direção da estufa.',
-'No vidro, uma linha de lama corta a tua imagem ao meio. A água chegou à altura do teu peito.',
-'Os ramos fecham a passagem. Sopras na vela e as folhas viram-se todas para o mesmo lado.',
-'No lago vês o reflexo da torre. O ponteiro dos segundos avança para trás.',
-'Debaixo do banco está a palavra que faltava. «…para que todos chegassem à colina.»',
-'A fonte deita água salgada. Preso no ralo está um pequeno estribo de prata.',
-'Quando o retiras, ouves um relincho. Há um caminho de cascos entre as roseiras.',
-'A porta da cavalariça cede. A única manjedoura cheia tem um nome pintado a branco. «Sal».',
-'A sela ainda está quente. Na correia há noventa e nove riscos, todos feitos à pressa.',
-'A roda da carruagem gira sozinha. A cada volta, ouves alguém dizer «mais um».',
-'A ferradura na bigorna tem uma pedra azul. Encaixa no estribo como uma peça de um relógio.',
-'Da janela do celeiro vês a colina. Noventa e nove luzes acendem-se, uma de cada vez.',
-'Sal regressou à casa para buscar a última pessoa. No chão da cavalariça encontras a outra metade da fotografia.',
-'Apontas a luneta para a torre. A imagem mostra Inês a apertar um parafuso. A torre está vazia a olho nu.',
-'O mapa celeste tem duas datas sobrepostas, separadas por cem anos. As estrelas estão no mesmo sítio.',
-'Uma roda de latão faz o céu andar. Ao recuares um minuto, a chuva sobe das pedras para as nuvens.',
-'Uma constelação desenha uma chave. Tem o mesmo recorte que a pedra azul da ferradura.',
-'Na lente, Inês olha para ti e aponta para o ouvido. Pela primeira vez, consegues ouvi-la.',
-'«O relógio não parou. Ficou a repetir o mesmo minuto. Procura quem ainda dança.»',
-'O piano repete o fim de uma valsa. Falta sempre a última nota.',
-'No espelho há cinquenta pares a dançar. Na sala, só uma figura de máscara.',
-'A figura tira a máscara. O rosto é o de Inês, mas muitos anos mais velho.',
-'«Sou a pessoa que ela teria sido se tivesse saído daqui.» A máscara cai no chão sem fazer ruído.',
-'Dás a mão à figura. Nos últimos passos da dança, os teus pés batem numa tábua oca.',
-'Por baixo da tábua está o ponteiro em falta. Na haste, uma instrução. «Acertar às 24:13.»',
-'A armadura abre a viseira. Dentro do elmo há um ninho de andorinhas e uma roda dentada.',
-'Com a roda no lugar, os pesos sobem. O som da chuva regressa por um instante.',
-'Prendes o ponteiro ao eixo. O pêndulo balança, mas é preciso dar corda por baixo.',
-'O mostrador tem uma ranhura depois do doze. A pedra azul cabe lá dentro.',
-'Rodas o ponteiro até à marca proibida. O chão da torre abre-se numa escada em espiral.',
-'A décima terceira badalada faz tremer a casa. Nos degraus molhados, uma criança escreveu «Ainda estou aqui».',
-'Na cave há três velas apagadas. Ao acenderes a primeira, ouves as pessoas a fugir da cheia.',
-'A segunda vela mostra Sal a subir a colina, com a última criança agarrada à crina.',
-'Na adega, cada pipa guardou uma voz. Contas noventa e nove. A centésima vem de cima.',
-'Um fio azul atravessa o lagar. Juntas-lhe o botão de madrepérola e o fio começa a enrolar-se.',
-'Uma planta da mansão esconde o desenho de uma escada de serviço. Do outro lado fica o sótão.',
-'Acendes a terceira vela. A tua mão escreve sozinha a carta que recebeste à entrada. Agora sabes quem a enviou.',
-'O relógio do sótão marca uma hora diferente. Aqui ainda faltam dez minutos para a cheia.',
-'Inês escreveu o teu nome no diário. Há cem anos que te vê passar pela lente da torre.',
-'Ao terceiro toque, uma porta estreita abre-se. Inês está do outro lado, com o punho da camisa rasgado.',
-'No espelho, a tua sombra leva uma vela. Deixas que siga pelo corredor, repetindo os teus passos pela última vez.',
-'«Mas se eu sair, quem segura o tempo?» Mostras a Inês os cinquenta e nove traços de giz. Só falta um.',
-'Fazes o último traço. Inês atravessa a porta. Na colina acende-se a centésima luz. Alguém no sótão levanta a lanterna em despedida. É a tua sombra. Desta vez, o relógio avança.'];
+['O teclado está frio. Só F e J brilham. Carrega nelas para acordar a casa.',
+'Dentro da parede, alguém responde: toc, toc.',
+'Lume levanta a vela. «Estão a repetir o nosso ritmo.»',
+'A porta abre-se. Do outro lado não está ninguém. Então, as teclas baixam sozinhas: F, J, F, J. Lume recua um passo. «Não fui eu.»'],
+['Cem cabides. Noventa e nove estão vazios. No último há um casaco.',
+'O casaco mexe-se. Lume jura que não há vento.',
+'Cai uma etiqueta da gola. Tem um nome: Inês.',
+'No bolso há um bilhete com cem anos. «Se encontraste o meu casaco, ainda estou cá dentro.» Lume põe-no debaixo do braço. «Então vamos devolver-lho.»'],
+['Duas portas iguais. Atrás de uma ouve-se água. Atrás da outra, alguém respira.',
+'A água bate na madeira. Lume encosta o ouvido à outra porta.',
+'«Está aí alguém?» Do outro lado, a respiração para.',
+'A sala está vazia. No chão há pegadas molhadas. Avançam sete passos e acabam a meio, como se quem as fez tivesse desaparecido entre dois segundos.'],
+['Sessenta chaves e uma só fechadura. Esta não quer uma chave. Quer palavras.',
+'Escreves «sal». Muito longe, um cavalo relincha.',
+'Escreves «fada». No teto, uma figura pintada abre os olhos.',
+'A fada aponta para uma chave. Lume lê o que lá está gravado: «Faltam 56.» Cada sala que abres devolve um segundo ao relógio. «Afinal, estamos a dar-lhe corda», diz Lume.'],
+['A porta ao fundo está fechada com selos de cera. Todos têm a fada do teto.',
+'O primeiro selo racha. Por baixo, a tinta ainda está fresca.',
+'Caem mais dois. Lume junta as palavras: «Quem está aí?»',
+'Inês fez a pergunta há cem anos e a tinta ainda não secou. Respondes no teclado. A palavra aparece na parede, letra a letra: «Nós.» Logo abaixo, surge outra: «Subam.»'],
+['Um fio de seda sobe pela escada. Alguém o prendeu para marcar o caminho.',
+'Lume puxa o fio. Do outro lado, alguém puxa também.',
+'Três puxões: F, J, F. É o ritmo do vestíbulo. É Inês.',
+'O fio traz um papel atado. «Saíram 99 pessoas. Falta uma. Não me vou embora sem ela.» Lume lê duas vezes. «Eu conheço esta letra», diz baixinho. «Só não sei de onde.»'],
+['O caldo ainda ferve. Junto ao fogo ficou um jogo de cartas a meio.',
+'As cartas viram-se sozinhas. Uma delas é, afinal, uma folha de seda.',
+'O calor empurra a folha. Lume estica o braço antes que arda.',
+'É a lista do jantar: sopa, pão e lugares para 100 pessoas. A colher ainda está dentro da panela. Ninguém acabou de comer. Toda a gente saiu à pressa.'],
+['Cem pratos na mesa. Junto a cada um há uma flor de tecido.',
+'As flores abrem. Lume conta noventa e nove. Falta uma flor de seda.',
+'Está caída no chão, debaixo da cadeira mais baixa.',
+'A cadeira tem uma almofada, para quem ainda não chega à mesa. No encosto, alguém gravou uma pequena chama. Lume passa lá os dedos. A marca encaixa na sua mão.'],
+['Há farinha por todo o chão. Uma fita marca um caminho entre os sacos.',
+'A fita desenrola-se até ao forno. É de seda azul.',
+'Na ponta há uma flor igual às da copa.',
+'A fita segura a flor e um recado da padeira: «Sigam o azul até às cavalariças. Não parem. Inês trata do relógio.» Afinal, havia um plano.'],
+['Numa lata de chá há linhas de coser. Um fio mexe-se.',
+'O fio sobe pela mão de Lume e para junto a um botão do colete.',
+'O fio e a fita são do mesmo azul. Alguém coseu aquilo à pressa.',
+'Todos os botões do colete são de latão, menos um. É branco e brilha como o interior de uma concha. «Sempre esteve aqui», diz Lume. «Nunca perguntei porquê.»'],
+['Um mapa de sal e migalhas ocupa a mesa. As casas ainda não têm forma.',
+'As casas erguem-se no tampo, pequenas como dados.',
+'Uma delas é toda de sal. Fica mesmo à beira do lago.',
+'A água do lago sobe no mapa e derrete a casa de sal. Só a colina fica seca. Lume percebe o plano: toda a gente tinha de chegar lá acima.'],
+['O forno está quente. Lá dentro, qualquer coisa estala como um ovo.',
+'A casca parte-se. Sai vapor em vez de um pintainho.',
+'É um bolo com cem anos. Continua fofo.',
+'O bolo leva uma fita azul e letras de açúcar. O calor só poupou a primeira: L. Por baixo lê-se «6 anos». Dona Brasa resmunga: «Guardei uma fatia. Cem anos e ninguém a veio buscar.»'],
+['Os livros fecham-se quando Lume passa. Um deles cheira a açúcar.',
+'O livro abre-se. Entre as receitas há contas de relojoaria.',
+'Uma página mais fina esconde outra por baixo.',
+'O livro de bolos é um disfarce. Nas páginas finas, Inês desenhou o relógio da torre, peça a peça. Na margem, escreveu: «O mestre diz que sou nova demais. O relógio não sabe a minha idade.»'],
+['A gaveta de Inês está fechada com um laço.',
+'O laço cede. A gaveta abre-se um dedo.',
+'A mesma fita prende uma ficha com o nome de Inês.',
+'«Inês, 12 anos. Aprendiz de relojoaria. Esconde desenhos no livro de bolos. Faz perguntas a mais.» Alguém riscou a última frase e escreveu por cima: «Faz as perguntas certas.»'],
+['Boca de Rodapé tapa uma página com a língua. Só responde a perguntas.',
+'«Quem?», repete o livro, desconfiado.',
+'«Quem leva?» A língua recua e destapa uma palavra: «cheia».',
+'O livro cospe a página inteira. «Cheia, 14 de março. A ponte cai às onze da noite. Ninguém avisou a mansão.» Por baixo, na letra de Inês: «Avisei eu.»'],
+['Este livro vermelho não se deixa ler às escuras.',
+'As lâmpadas acendem-se, uma a uma.',
+'A luz atravessa a capa. Há uma fotografia escondida.',
+'É metade de uma fotografia. Inês está junto ao relógio, de mangas arregaçadas. Segura a mão de alguém que ficou na parte rasgada. É uma mão muito pequena.'],
+['Há caixas empilhadas até ao teto. Uma tem o desenho da fada.',
+'As outras desviam-se. A caixa da fada desce devagar.',
+'É de papel e quase não pesa. Lá dentro está o caderno de Inês.',
+'«Se travar a roda grande à meia-noite, o minuto repete-se. A água fica parada. Toda a gente pode sair.» Há uma última linha, mais pequena: «Mas alguém tem de segurar a alavanca.»'],
+['Nas margens do atlas, uma criança desenhou kiwis com pernas.',
+'Os kiwis correm para a página das montanhas.',
+'Um yeti acorda e vai atrás deles.',
+'O yeti come dois kiwis e arrota. Lume ri-se. Depois, deixa de rir. «Eu desenho yetis assim.» Por baixo, na letra de Inês, lê-se: «Para não teres medo da chuva.»'],
+['As plantas taparam os vidros. Não se vê lá para fora.',
+'As folhas afastam-se. No vidro há uma linha de lama.',
+'Uma folha verde aponta para cima. A linha é mais alta do que Lume.',
+'Do livro cai uma folha com horas e medidas. «Dez da noite, tornozelos. Onze, joelhos.» A última linha está sublinhada: «Meia-noite, teto.»'],
+['O labirinto muda de forma. Algures, um pássaro chama.',
+'Os ramos abrem um caminho. O som fica mais perto.',
+'O ninho está seco. Alguém o atou ao ramo mais alto.',
+'No nó há fita azul. «Inês tinha uma cheia a caminho e parou para salvar pássaros», diz Lume. Da casca de um ovo parado há cem anos sai um piar.'],
+['O lago parece um espelho. No fundo brilham chaves.',
+'As chaves sobem à superfície. São todas iguais.',
+'Que chave? O reflexo de Lume aponta para uma. Lume não se mexeu.',
+'Na chave está escrito «Torre». No reflexo da água, a torre tem uma luz acesa. Lume olha para cima. A torre verdadeira está às escuras.'],
+['«Posso ir para casa?» Uma criança riscou a pergunta no banco de pedra.',
+'A resposta aparece por baixo: «Pois podes. Mas ainda não.»',
+'«E depois?» «Logo depois, sim.» As duas letras conversam na pedra.',
+'A última resposta é de Inês: «Quando a água parar, vais para um sítio seguro. Prometo.» Uma seta aponta para a fonte. Lume segue com o dedo a letra mais pequena e não diz nada.'],
+['A fonte deita água para cima. A torre parece longe.',
+'Um passo e a torre já está mais perto.',
+'Dois passos. A fonte ficou para trás num instante.',
+'Dentro do minuto, as distâncias encolhem. Foi assim que houve tempo para tanta gente. Na fonte, uma placa marca a altura da cheia. Fica muito acima da cabeça de Lume.'],
+['O jardim está escuro. Só se ouvem cascos.',
+'Lume protege a vela. Os cascos param e esperam.',
+'Marcas de ferradura brilham no chão. Dá para seguir o caminho.',
+'O caminho escuro liga a torre às cavalariças. Há dezenas de pegadas, todas na mesma direção. No meio delas, um único par volta para trás.'],
+['No escuro, alguém bate com um pé no chão.',
+'São quatro pés. Quatro cascos, aliás.',
+'Uma sombra põe-se de pé. Tem crina e pouca paciência.',
+'É Sal, o cavalo que relinchou quando escreveste o seu nome. Fica no meio do caminho e não deixa ninguém passar. Depois, cheira a mão de Lume e encosta-lhe a cabeça ao ombro.'],
+['Há uma sela pendurada. Está quente.',
+'Há riscos no couro, em grupos de cinco.',
+'Sal está de pé à porta. Parece esperar que acabem de contar.',
+'São 99 riscos, um por cada pessoa que Sal levou. O último é torto e muito fundo, como se quem o fez não quisesse partir. Ao lado, há espaço para mais um.'],
+['As carruagens bloqueiam o pátio. Falta encontrar a saída.',
+'Uma roda gira sozinha e afasta a primeira carruagem.',
+'Só há uma passagem. Tem a largura de um cavalo.',
+'Com a ponte caída, restava uma saída: atravessar a água a galope. Na parede há contas a giz. «Três pessoas de cada vez. Trinta e três viagens.» Lume faz a multiplicação e olha para Sal com respeito.'],
+['A forja apagou-se há cem anos. Resta uma última brasa.',
+'A brasa cresce e ilumina a bigorna.',
+'A última luz bate em quatro ferraduras gastas.',
+'A luz indica um recado na parede. «Última viagem: as crianças. Depois, saio eu. Inês.» Lume procura outro recado. Não há.'],
+['A janela do celeiro fica alta. Lume precisa de uma mão.',
+'Uma escada desce até ao chão.',
+'No chão, a palha afasta-se e abre caminho.',
+'Da janela veem-se 99 luzes na colina. São as lanternas de quem escapou, viradas para a casa. A luz da mais pequena mostra uma fita azul. Ainda esperam por alguém.'],
+['O portão está trancado por dentro. Quem ficou não queria que voltassem.',
+'O primeiro ferrolho salta.',
+'O segundo portão cede. Sal para à beira da água.',
+'Com os dois portões abertos, vê-se a cheia parada no ar, como vidro. No ferrolho está a outra metade da fotografia. A mão pequena é de uma criança com uma vela.'],
+['A luneta não sabe para onde olhar. Falta dar-lhe uma direção.',
+'A luneta roda. De um lado, vê-se a torre de hoje.',
+'Do outro lado, vê-se a noite da cheia.',
+'São duas direções e a mesma torre. Hoje está vazia. Há cem anos, uma rapariga segura uma alavanca com as duas mãos. Levanta a cabeça. Olha diretamente para ti.'],
+['O mapa do céu tem uma dedicatória: «Do avô, para Inês.»',
+'Três pontos acendem-se no papel.',
+'As três estrelas formam um ponteiro.',
+'Nas costas, o avô escreveu: «Quando te perderes, conta três estrelas e começa outra vez.» Lume olha para a torre. «Ela anda a contar há cem anos. E começa sempre outra vez.»'],
+['Os planetas de latão estão parados. A câmara redonda precisa de luz.',
+'Um raio entra pela cúpula. Os planetas estremecem.',
+'A câmara gira. Lá fora, a chuva sobe em vez de cair.',
+'À luz das estrelas, a máquina mostra o minuto por dentro. É um círculo que nunca fecha. Falta-lhe um pedaço do tamanho exato de uma pessoa.'],
+['Há um cavalo desenhado nas estrelas. Falta escrever-lhe o nome.',
+'«Sal», com maiúscula. As estrelas endireitam-se.',
+'O cavalo do céu põe-se de pé. No pátio, Sal responde.',
+'À luz da lua, vê-se o que Sal traz preso na crina: um bilhete que nunca foi entregue. «Se eu não aparecer, não voltem por mim. É uma ordem.» A palavra «ordem» está riscada. Por cima, lê-se «pedido».'],
+['A lente está escura. Quer saber quem espreita.',
+'Escreves «Lume». A lente clareia, como se já conhecesse o nome.',
+'Lume vê a lua. Ao lado, vê um rosto.',
+'Inês está do outro lado da lente. «Lume?» A voz chega com cem anos de atraso. «Cresceste.» Antes de Lume conseguir responder, a imagem apaga-se.'],
+['Há um alçapão no chão. Só abre com o nome certo.',
+'«Inês.» A madeira estala e a voz regressa.',
+'Lume e Inês falam ao mesmo tempo. Depois, riem-se.',
+'Olham para o mesmo céu, com cem anos pelo meio. «Vem-te embora», pede Lume. «Não posso. Contei 99. Falta uma pessoa.» A voz perde-se. O alçapão abre-se para o salão de baile.'],
+['No palco há um piano fechado e cheio de pó.',
+'A tampa levanta-se sozinha.',
+'O piano toca uma valsa. Não há ninguém no banco.',
+'A valsa interrompe-se sempre no mesmo sítio. Falta a última nota. «Enquanto não soar, ninguém tem de se despedir», diz uma voz. É a Dama do Último Compasso.'],
+['Ao fundo da sala há um espelho. Mostra mais gente do que devia.',
+'No espelho há pares a dançar. Na sala, só está Lume.',
+'A música vem de dentro do vidro.',
+'É o baile que devia ter acontecido depois do jantar. Dançam todas as pessoas da casa, menos uma. Inês está à porta, a contá-las.'],
+['As partituras viram-se sozinhas. Lume quer saber quem toca.',
+'Os violinos calam-se. Ninguém responde.',
+'«Quem toca?» O piano responde com o ritmo do vestíbulo.',
+'É Inês, de dentro do minuto. Naquela noite, tocou até o salão ficar vazio, para ninguém entrar em pânico. Depois, correu para a torre. Nunca chegou a tocar a última nota.'],
+['Do camarote ouve-se tudo. Até o que já passou.',
+'Há passos no corredor. São leves e têm pressa.',
+'«Ouve!» Os passos param atrás da cortina.',
+'É a Dama. Tira a máscara e tem o rosto de Inês. «Sou o medo dela», explica. «Faço-lhe sempre a mesma pergunta: e se deixaste alguém para trás?»'],
+['A porta do salão respira: abre-se e fecha-se.',
+'A Dama estende a mão a Lume. «Só uma dança.»',
+'A porta abre-se quando dançam. Fecha-se quando param.',
+'Os passos ecoam na sala. No fim, é a Dama quem larga a mão. «Digam-lhe que pode ir. Eu também estou cansada.» Debaixo dos pés de Lume, uma tábua soa a oco.'],
+['Debaixo da tábua há um aviso dobrado em quatro.',
+'O papel abre-se. Embrulhava um ponteiro de relógio.',
+'«Cuidado!» A letra é de Inês e treme.',
+'Inês lê o aviso do outro lado do tempo: «Cuidado com a porta! Sem este ponteiro, o tempo fica parado. Com ele, a água volta.» Ao fundo, o piano toca, por fim, a última nota.'],
+['Dom Torcato guarda a torre. Atrás dele, duas rodas esperam por números.',
+'O cavaleiro dá um passo ao lado. Há muito que não ouvia aqueles números.',
+'As voltas estão certas. Os dentes das rodas encaixam.',
+'«45 e 67», repete Dom Torcato. «Prometi guardar este minuto até ao fim. Ninguém me disse que o fim podia ser bom.» Abre a viseira e deixa-vos passar.'],
+['Os pesos do relógio perderam os números.',
+'38 e 83. Os números voltam ao metal.',
+'O peso mais leve sobe. O outro desce.',
+'Com os pesos no lugar, ouve-se a chuva durante um segundo inteiro. Depois, silêncio. «O relógio funciona», diz Lume. Engole em seco. «A água também.»'],
+['O pêndulo ficou parado no ar. Espera por uma contagem.',
+'29. 92. O pêndulo treme.',
+'A cada balanço, surge uma criatura na escada.',
+'O Sineiro, a Rendeira, Boca de Rodapé. Há cem anos que vivem dentro do minuto e não sabem o que lhes acontece quando acabar. «Eu também não sei», diz Lume. «Mas ninguém fica para trás.»'],
+['O mostrador tem doze números. O sino conhece mais um.',
+'12. 13. O número que faltava aparece a tinta.',
+'São 12 horas. Nada se mexe.',
+'O sino toca 13 vezes. A badalada a mais é o minuto de Inês, que nunca entrou nas contas. No centro do mostrador abre-se um encaixe para o ponteiro.'],
+['O ponteiro encaixa. Falta acertar a hora.',
+'09. 10. Os ponteiros giram depressa demais.',
+'09:10 ou 10:09? A torre não se decide.',
+'São 09:10 cá fora e 10:09 no relógio. Entre as duas horas abre-se uma fresta. Lá dentro, uma mão agarra uma alavanca. Tem os dedos brancos do esforço.'],
+['O relógio está quase no minuto perdido. Falta marcar a hora.',
+'23:59. A casa inteira sustém a respiração.',
+'O ponteiro treme à beira da meia-noite.',
+'O relógio salta para as 24:13, uma hora que não existe. «Quando eu largar, a água volta», avisa Inês. «Terão 60 segundos para sair.» «Teremos», corrige Lume. Uma passagem abre-se para a cave.'],
+['O caminho até Inês passa pela cave. Há três velas apagadas.',
+'As velas inclinam-se para Lume, como flores para o sol.',
+'Uma vela mostra a água. Duas velas mostram gente a fugir.',
+'Lume acende duas e hesita na terceira. «Eu já estive aqui», diz. «Estava escuro. Alguém cantava para eu não ter medo.»'],
+['A porta seguinte pede uma chave de cobre.',
+'A chave aparece entre as garrafas. Está morna.',
+'Número sete. A fechadura dá meia volta.',
+'Atrás da porta há um esconderijo: uma manta, uma caneca e um desenho de um yeti. Uma criança escondeu-se aqui da cheia. As pegadas que voltavam para trás acabam nesta porta.'],
+['O Tonel das Mil Vozes só abre a quem souber comparar.',
+'3 é menor do que 8. Salta uma rolha e ouve-se a padeira a chamar.',
+'9 é maior do que 4. Outra rolha: uma criança soluça.',
+'A última voz é de Inês. «Encontrei-te, Lume. Sobe para as minhas costas e fecha os olhos.» Na adega, Lume fica sem palavras. A criança da vela era Lume.'],
+['Lume tira tudo dos bolsos. Faltam as duas pistas mais importantes.',
+'A chave e o mapa deslizam pela mesa até se tocarem.',
+'A chave; o mapa. Lado a lado, fazem outro sentido.',
+'Pista 1: a chave abre a torre por fora. Pista 2: o mapa tem 99 pontos na colina, um por cada pessoa que Inês viu chegar. Lume procura com o dedo. «Onde está o ponto dela?»'],
+['O livro de registos abriu-se na noite da cheia. Falta a data.',
+'14 de março. As páginas voam até 1926.',
+'A tinta volta a escrever, linha a linha.',
+'«Hora: 22:45. Pessoas dentro de casa: 100.» Em baixo, outra linha: «Pessoas na colina: 99.» Lume fecha o livro. Não ficou ninguém perdido lá fora. Só falta quem ficou cá dentro.'],
+['A escada de serviço divide-se em duas. Uma voz antiga indica o caminho.',
+'À direita. Lume vira antes de a voz acabar.',
+'«Atenção! À direita!» Lume sabe a frase de cor.',
+'«Atenção, a saída é à direita», disse-lhe Inês naquela noite, enquanto lhe cosia um botão do próprio casaco. «Para te lembrares de mim.» Lume tinha seis anos. Aos doze, voltou para a buscar. A casa abriu-lhe a porta e ficou-lhe com as memórias.'],
+['O último piso encosta à torre. O vento quer entrar.',
+'O vento assobia o ritmo do vestíbulo.',
+'A janela abre-se. A vela aguenta.',
+'São 23:50 e há três pegadas na poeira. Uma é de Lume. Outra é de Inês. A terceira ainda está por acontecer. A Rendeira recolhe a teia. «Passem. Já desfiz esta noite vezes que cheguem.»'],
+['O baú tem uma fada na tampa. Alguém bate lá dentro.',
+'Dentro do baú há um som de teclas.',
+'É uma nota dobrada. A tinta ainda brilha.',
+'A nota é de 1926 e tem o teu nome no verso. «Não te conheço», escreveu Inês, «mas ouço-te em cada sala. Não pares agora.» Dentro do minuto, há cem anos é neste instante.'],
+['O diário de Inês explica como chegar à última porta.',
+'12 passos. O soalho range em cada um.',
+'Três pancadas: F, J, F.',
+'O chão treme e a parede abre-se. Inês está de costas, com as mãos na alavanca. Conta em voz baixa: «Noventa e sete, noventa e oito, noventa e nove.» Faz uma pausa. Começa outra vez.'],
+['Entre Lume e Inês há um corredor que volta sempre ao princípio.',
+'A sala de música, outra vez. O piano está em silêncio.',
+'«Voltei», diz Lume. O eco responde com voz de criança.',
+'No espelho, a sombra de Lume tem seis anos e uma vela. Repete-lhe todos os gestos. Lume baixa-se. «Já podes deixar de ter medo.» A sombra sorri e sai da frente. O corredor acaba.'],
+['Só uma grade vos separa de Inês. A chave da torre entra na fechadura.',
+'A chave roda. Inês não se vira. «Falta uma pessoa.»',
+'Uma voz avisa: o relógio não aguenta muito mais.',
+'No silêncio, Lume estende-lhe o casaco. «Contaste toda a gente, menos quem estava a contar.» Inês olha para a etiqueta com o seu nome. As mãos tremem. «Cem», diz Lume. «És tu. Vamos para casa.»'],
+['Inês larga a alavanca. A água acorda. Faltam 60 segundos.',
+'Sal espera ao fundo da escada. A porta da mansão está à frente.',
+'A porta abre-se. Saem no último segundo do minuto.',
+'Na colina, acende-se a centésima luz. Na janela do sótão, alguém segura uma lanterna: é Dom Torcato, que cumpriu a promessa até ao fim. Inês veste o casaco. «Que horas são?» Lume olha para o relógio. São 06:12. Esperam. Pela primeira vez em cem anos, a resposta muda. São 06:13.']];
 const beasts=[
 ['O Sineiro de Veludo','Morcego do campanário','Dormia dentro do sino. À décima terceira badalada, o sino passou a dormir dentro dele.','Avança em arrancadas. Mantém um ritmo regular.'],
 ['Dom Torcato de Corda','Cavaleiro do relógio','Prometeu guardar a torre até ao fim do minuto. Ainda leva a promessa ao peito.','Dá passos pesados a intervalos regulares.'],
@@ -777,20 +959,27 @@ const missions=[
 [1,0,'O sino sem corda','O sino perdeu o badalo. Experimenta dar-lhe balanço com os dois indicadores.','F e J · Alterna os indicadores e sente os relevos.','fj fj jf jf fjf fjf jfj jfj fjjf fjjf','Âmbar do sino','#ffb43d','A primeira pessoa a ouvir o alarme foi a padeira.'],
 [4,1,'A marcha ao contrário','O cavaleiro esqueceu-se de como se marcha para trás. Inverte a ordem dos quatro passos.','D F J K · Médios, indicadores e regresso.','df df jk jk kj kj fd fd dfjk dfjk kjfd kjfd','Aço da meia-noite','#86baff','Torcato levou as crianças ao colo, duas de cada vez.'],
 [13,6,'A sopa do avesso','A receita pede um ingrediente que se lê nos dois sentidos.','O V O · Alterna as mãos e volta ao anelar direito.','ov ov ovo ovo ovo um ovo um ovo outro ovo','Cobre da cozinha','#ff7944','Dona Brasa aqueceu a roupa de quem chegou a nadar.'],
-[16,2,'Uma palavra fugiu','O olho do livro pisca quatro vezes. A palavra escondida também se pode ler de trás para a frente.','A S A · Faz um vaivém suave com o mindinho e o anelar.','as as asa asa asas asas duas asas duas asas','Tinta de amora','#c29aff','Na última página, o livro escondeu os nomes de quem faltava.'],
-[22,3,'A carta sem resposta','«Voltarias por mim?» A rosa só abre quando ouve a primeira palavra da resposta de Inês.','Direita · P mindinho → O anelar → I médio. Esquerda · S anelar.','po po poi poi pois pois pois depois depois logo depois logo depois','Pétala de luar','#fe82ad','«Pois claro que voltaria.» Inês tinha feito uma promessa a Sal.'],
+[16,2,'Uma palavra fugiu','O olho do livro pisca quatro vezes. A palavra escondida também se pode ler de trás para a frente.','A S A · Faz um vaivém suave com o mindinho e o anelar.','as as asa asa asas asas duas asas duas asas','Tinta de amora','#c29aff','Na última página, o livro escondeu uma lista com cem nomes.'],
+[22,3,'A carta sem resposta','«Voltarias por mim?» A rosa só abre quando ouve a primeira palavra da resposta de Inês.','Direita · P mindinho → O anelar → I médio. Esquerda · S anelar.','po po poi poi pois pois pois depois depois logo depois logo depois','Pétala de luar','#fe82ad','«Pois claro que voltaria.» Inês prometeu-o a uma criança com medo da chuva.'],
 [25,7,'O trilho de Sal','Três marcas na poeira revelam o nome do cavalo. Ensina-lhe o caminho de volta.','S A · Desce do anelar para o mindinho. L do outro lado.','sa sa sal sal salto salto um salto um salto','Crina de maré','#49efcf','Sal regressou com a fita azul de Inês presa nos dentes.'],
 [36,4,'Um par para a dança','A Dama precisa de um nome no cartão de baile. Reconstitui o nome de Inês.','I com o Shift esquerdo. Para ê usa Shift esquerdo e til, larga e escreve e.','In In Inês Inês Inês Lume e Inês Lume e Inês','Vidro do baile','#92edff','No cartão, a Dama escreveu a data de amanhã.'],
 [48,5,'O nó dos segundos','A Rendeira deixou uma hora presa na teia. Copia a sequência sem trocar os ponteiros.','Dois pontos · Shift esquerdo com o ponto final.','24 13 24:13 24:13 24:13','Fio de prata','#f4f3ec','A teia guardava o único segundo em que Inês teve medo.'],
-[51,8,'Rolhas numeradas','O tonel repete os números das três pipas. Tira uma rolha de cada vez.','Alterna algarismos e sinais. Usa o Shift da mão oposta.','1 < 3 1 < 3 3 < 9 3 < 9 1 < 3 < 9','Mosto de rubi','#ff5272','Na última pipa ouve-se Inês a dizer «Espera por mim à estação».']];
+[51,8,'Rolhas numeradas','O tonel repete os números das três pipas. Tira uma rolha de cada vez.','Alterna algarismos e sinais. Usa o Shift da mão oposta.','1 < 3 1 < 3 3 < 9 3 < 9 1 < 3 < 9','Mosto de rubi','#ff5272','Na última pipa ouve-se Inês a dizer «Espera por mim na colina».']];
 let quest=-1;
 function prizes(){return P().prizes??=[]}
-function intro(i){return i?story[i-1]:'Inês desapareceu. Recupera um segundo por sala e descobre quem roubou um minuto à meia-noite.'}
+const opening='<div class="tale"><p>Há cem anos, o rio galgou as margens a caminho desta mansão. Não havia tempo para fugir.</p><p>Inês, aprendiz de relojoaria, fez o impossível: parou o relógio à meia-noite. Noventa e nove pessoas escaparam dentro desse minuto. Inês ficou lá presa.</p><p>Esta noite, um teclado acendeu-se no vestíbulo. <b>Tu escreves. Lume avança.</b> Cada sala que abrires devolve um segundo ao relógio.</p><p>São 60. E há coisas nesta casa que preferem o tempo parado.</p></div>';
+let introduced=-1;
+// Mostra a abertura a quem ainda não jogou neste perfil.
+function welcome(){
+if(mode||rooms()||P().runs.length||introduced==data.active)return false;
+openBox('O minuto perdido','<div id="prologue">'+opening+'</div><div class="row"><button class="primary" onclick="resume()">Entrar na mansão</button></div>');$('body').querySelector('.primary').focus();return true}
+function tell(step){
+let text=story[level][step];if($('clue').textContent!=text)$('clue').textContent=text;$('scene').dataset.step=step}
 function diary(){
 let n=rooms();
-openBox('O minuto perdido','<div class="folio"><b>Diário de Lume</b><span>'+n+' / 60 segundos</span></div><blockquote>'+intro(0)+'</blockquote>'+
-chapters.map((c,i)=>'<details '+(Math.floor(Math.max(0,n-1)/6)==i?'open':'')+'><summary><b>'+(i+1)+' · '+(n>=i*6?c:'Capítulo fechado')+'</b></summary>'+story.slice(i*6,i*6+6).map((s,j)=>P().stars[i*6+j]?'<p><b>'+L[i*6+j][0]+'</b> · '+s+'</p>':'').join('')+'</details>').join('')+ending()+'<div class="row"><button onclick="requests()">Missões</button><button onclick="mapa()">Mansão</button><button class="primary" onclick="resume()">Continuar</button></div>')}
-function ending(){return rooms()==60&&prizes().length==9?'<blockquote><b>Epílogo · O bilhete de amanhã</b><p>Na estação, Inês conta as nove cores da chama. «Falta uma.» Sopra a vela. Na janela do comboio aparece a tua sombra, de mala na mão. Estendes-lhe o bilhete. Há três lugares marcados.</p></blockquote>':'<p>Recupera os 60 segundos e vence as nove missões para ler o epílogo.</p>'}
+openBox('O minuto perdido','<div class="folio"><b>Diário de Lume</b><span>'+n+' / 60 segundos</span></div>'+(n?'<details><summary>Como tudo começou</summary>'+opening+'</details>':opening)+
+chapters.map((c,i)=>'<details '+(Math.floor(Math.max(0,n-1)/6)==i?'open':'')+'><summary><b>'+(i+1)+' · '+(n>=i*6?c:'Capítulo fechado')+'</b></summary>'+story.slice(i*6,i*6+6).map(([,,,s],j)=>P().stars[i*6+j]?'<p><b>'+L[i*6+j][0]+'</b> · '+s+'</p>':'').join('')+'</details>').join('')+ending()+'<div class="row"><button onclick="requests()">Missões</button><button onclick="mapa()">Mansão</button><button class="primary" onclick="resume()">Continuar</button></div>')}
+function ending(){return rooms()==60&&prizes().length==9?'<blockquote><b>Epílogo · O lugar que faltava</b><p>Há jantar na mansão. Vieram as nove criaturas, e uma delas não cabe na cadeira. Inês acende as nove cores da chama no bolo que esperou cem anos. Lume sopra-as de uma vez. Ao fundo da mesa há um prato com o teu nome. Dona Brasa aponta para ele com a colher. «Vens ou não vens? A sopa está a arrefecer.»</p></blockquote>':'<p>Recupera os 60 segundos e vence as nove missões para ler o epílogo.</p>'}
 function requests(){
 openBox('Missões dos guardiões','<p>Ajuda cada criatura a recuperar uma memória. Ganha uma chama exclusiva com pelo menos 95% de precisão e a última palavra ou grupo sem erros. Não há limite de tempo.</p><div class="grid">'+missions.map(([n,id,title,desc,cue,line,prize,color],i)=>'<button class="request" onclick="brief('+i+')"><canvas width="96" height="96" id="rq'+i+'"></canvas><span>'+title+'<br><small>'+(prizes().includes(i)?'★ '+prize:'Sala '+n+' · '+line.split(' ').at(-1))+'</small></span></button>').join('')+'</div><p>Podes experimentar qualquer missão já. Ao longo do percurso, cada convite aparece quando já conheces as teclas necessárias.</p>'+ending()+'<div class="row"><button onclick="diary()">Diário</button><button onclick="light(-1)">Vela original</button><button onclick="resume()">Continuar</button></div>');
 missions.forEach((m,i)=>monster($('rq'+i).getContext('2d'),m[1],48,48,0,90))}
@@ -807,7 +996,7 @@ openBox(won?'Memória recuperada!':'Quase lá','<div class="big">'+a+'% · '+pre
 function beatText(pass){
 if(!pass)return '';
 let i=missions.findIndex(m=>m[0]==level+1);
-return '<blockquote><small>'+chapters[wing()]+' · '+rooms()+'/60 segundos</small><p>'+story[level]+'</p>'+(i>=0?'<button onclick="brief('+i+')">Missão · '+missions[i][2]+' →</button>':'')+'</blockquote>'+(level===59?ending():'')}
+return '<blockquote class="tale"><p>'+story[level][3]+'</p><small>'+chapters[wing()]+' · '+rooms()+' de 60 segundos</small>'+(i>=0?'<button onclick="brief('+i+')">Missão · '+missions[i][2]+' →</button>':'')+'</blockquote>'+(level===59?ending():'')}
 function resetChase(){
 safe=false;safeUntil=0;lost=false;noticed=false;
 let first=quest>=0?missions[quest][1]:bonus?secretResidents[wing()]:residents[level];
@@ -877,6 +1066,7 @@ function focus6(n,i){begin(n,'Etapa livre',units[n][i+1])}
 function showPrompt(){
 let max=Math.max(7,Math.floor(($('prompt').clientWidth-25)/parseFloat(getComputedStyle($('prompt')).fontSize)/.94));
 let j=sections6.findIndex(o=>pos<o.b);if(j<0)j=sections6.length-1;
+if(!mode)tell(j);
 let {a:lo,b:hi}=sections6[j]||{a:0,b:line.length};
 let a=Math.max(lo,Math.min(pos-Math.floor(max*.27),hi-max));
 $('steps6').innerHTML=sections6.map(({name},k)=>'<span '+(k===j?'aria-current="step"':'')+'>'+(pos>=sections6[k].b?'✓':k+1)+' '+name+'</span>').join('<i>›</i>');
@@ -912,10 +1102,10 @@ resetChase();broken=false;
 $('switch').textContent=blood?'Lua de Sangue':hunt?'Perseguição':mode&&!bonus?'Treino livre':'Exploração';$('switch').classList.toggle('red',blood);
 $('switch').classList.toggle('hot',hunt);
 landscape(Math.floor(n/6));
-$('clue').textContent=quest>=0?missions[quest][4]:mode===review6?'Revisão da sala '+(n+1)+' · '+L[n][1]:mode==='Sala livre'||mode==='Etapa livre'?L[n][1]:mode?'Olha para o ecrã. Sente F e J com os indicadores.':'✎  '+intro(n);
+$('clue').textContent=quest>=0?missions[quest][4]:mode===review6?'Revisão da sala '+(n+1)+' · '+L[n][1]:mode==='Sala livre'||mode==='Etapa livre'?L[n][1]:mode?'Olha para o ecrã. Sente F e J com os indicadores.':story[n][0];$('scene').dataset.step=mode?3:0;
 $('clue').onclick=quest>=0?()=>brief(quest):mode?help:diary;
 $('level').textContent=(quest>=0?'Missão · '+beasts[missions[quest][1]][0]:bonus?'Sala secreta':special?'Treino':'Sala '+String(n+1).padStart(2,'0')+' / 60')+'  ·  '+wings[Math.floor(n/6)];
-$('title').textContent=special||L[n][0];meters();showPrompt();guide();focusGame()}
+$('title').textContent=special||L[n][0];meters();showPrompt();guide();if(!welcome())focusGame()}
 function restart(){begin(level,mode,line)}
 function enterVault(i){
 if(!P().stars[6*i])return;
@@ -1029,7 +1219,7 @@ function openBox(title,html){
 modal.onkeydown=null;
 freeze();$('heading').textContent=title;$('body').innerHTML=html;$('close').hidden=false;
 if(!modal.open)modal.showModal();modal.scrollTop=0; if(finished)$('body').querySelector('button:not(:disabled)')?.focus({preventScroll:true})}
-function resume(){if(finished){begin();return}modal.close();guide();focusGame()}
+function resume(){if(finished){begin();return}if($('prologue'))introduced=data.active;modal.close();if(welcome())return;guide();focusGame()}
 modal.addEventListener('cancel',e=>{e.preventDefault();resume()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!modal.open&&!finished&&start!==null)pause()});
 document.addEventListener('click',e=>{if(!modal.open&&!finished&&!e.target.closest('button,select,input'))focusGame()});
@@ -1073,7 +1263,7 @@ let captor=beasts[closest(ms).id][0];let message=caughtNow?'Quem te apanhou foi 
 openBox(caughtNow?'Fim da perseguição':bonus&&s?'Sala secreta aberta!':pass?(last?'Escapaste da mansão!':'Porta aberta!'):mode?'Treino concluído':'A porta continua fechada',
 '<div class="big">'+(caughtNow?'':('★'.repeat(s)+'☆'.repeat(3-s)))+' '+precise(ms)+'</div><div class="row"><b>'+a+'% de precisão</b><b>'+speed()+' PPM</b><b>'+best+' em sequência</b></div><p>'+message+'</p>'+
 (!caughtNow&&!mode?'<p>'+(recordTime?'Novo recorde! ':'')+((pass||prior)?'Melhor tempo · '+precise(pass?Math.min(prior||ms,ms):prior):'')+(ghost?'<br>Eco anterior · '+precise(ghost.at(-1))+' · '+(Math.round(ms/10)==Math.round(ghost.at(-1)/10)?'empate':precise(Math.abs(delta))+(delta<0?' a menos':' a mais')):'')+'</p>':'')+
-result6()+beatText(pass)+
+beatText(pass)+result6()+
 (awards.length?'<p><b>★ '+awards.map(b=>b[0]).join(' · ')+'</b></p>':'')+
 '<div class="row">'+(pass&&!last?'<button class="primary" onclick="begin(level+1)">Sala seguinte →</button>':'')+routeButtons(pass,s,priorPrize)+'<button onclick="restart()">'+(mode||caughtNow?'Repetir':'Correr contra o eco')+'</button>'+(caughtNow?'<button onclick="setChase(false)">Sem limite</button>':'')+'<button onclick="training()">Treino</button><button onclick="mapa()">Mansão</button><button onclick="trophies()">Troféus</button></div>')}
 function mapa(){
@@ -1081,7 +1271,7 @@ let s='<div class="row"><button onclick="diary()">Diário</button><button onclic
 wings.forEach((name,z)=>{
 s+='<details '+(Math.floor(nextLevel()/6)==z?'open':'')+'><summary>'+name+' · '+P().stars.slice(z*6,z*6+6).filter(Boolean).length+'/6</summary><div class="grid">';
 for(let i=z*6;i<z*6+6;i++){
-let a=P().stars[i],locked=i>nextLevel();s+='<button '+(locked?'disabled':i==nextLevel()?'class="sel"':'')+' onclick="begin('+i+')">'+(i+1)+'. '+L[i][0]+' <span>'+(locked?'–':a?'★'.repeat(a):'→')+'</span></button>'}s+='</div>'+(P().stars[z*6+5]?'<blockquote>'+story[z*6+5]+'</blockquote>':'')+'</details>'});
+let a=P().stars[i],locked=i>nextLevel();s+='<button '+(locked?'disabled':i==nextLevel()?'class="sel"':'')+' onclick="begin('+i+')">'+(i+1)+'. '+L[i][0]+' <span>'+(locked?'–':a?'★'.repeat(a):'→')+'</span></button>'}s+='</div>'+(P().stars[z*6+5]?'<blockquote class="tale">'+story[z*6+5][3]+'</blockquote>':'')+'</details>'});
 openBox('Mansão · '+rooms()+' / 60',s+'<button onclick="training()">Treinar qualquer sala</button>')}
 function weak(){
 return Object.entries(P().keys).filter(([,a])=>a[1]).sort(([,a],[,b])=>b[1]/(b[0]+b[1]+2)-a[1]/(a[0]+a[1]+2)).map(([k])=>k)}

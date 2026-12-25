@@ -1,6 +1,6 @@
 # Meia-Noite · O minuto perdido
 
-Um jogo de digitação em português europeu para crianças e adolescentes. Acompanha Lume numa mansão onde cada sala guarda um segundo perdido. Para abrir as portas, pratica movimentos dos dedos, palavras, frases e pequenos textos num teclado físico português.
+Um jogo de digitação em português europeu para crianças e adolescentes. Há cem anos, Inês parou o relógio da mansão para salvar toda a gente de uma cheia e ficou presa nesse minuto. Tu escreves, Lume avança e cada sala aberta devolve um segundo ao relógio. A história dá prioridade às idades dos 10 aos 12 anos. Para abrir as portas, pratica movimentos dos dedos, palavras, frases e pequenos textos num teclado físico português.
 
 ![O arquivo, uma das salas do jogo](imagens/jogo.png)
 
