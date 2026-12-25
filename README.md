@@ -1,6 +1,6 @@
 # Meia-Noite · O minuto perdido
 
-Um jogo de digitação em português europeu para crianças e adolescentes. Acompanha Lume numa mansão onde cada sala guarda um segundo perdido. Para abrir as portas, pratica movimentos dos dedos, palavras, frases e pequenos textos num teclado físico português.
+Um jogo de digitação em português europeu para crianças e adolescentes. Há cem anos, Inês parou o relógio da mansão para salvar toda a gente de uma cheia e ficou presa nesse minuto. Tu escreves, Lume avança e cada sala aberta devolve um segundo ao relógio. A história dá prioridade às idades dos 10 aos 12 anos. Para abrir as portas, pratica movimentos dos dedos, palavras, frases e pequenos textos num teclado físico português.
 
 ![O arquivo, uma das salas do jogo](imagens/jogo.png)
 
@@ -47,7 +47,18 @@ Ao usar uma versão publicada, o navegador comunica com o alojamento para descar
 
 ## Acessibilidade e cuidados
 
-As mãos e as teclas têm números além de cores. O modo Exploração permite praticar sem perseguição e o som pode ser desligado. Faz pausas e ajusta o tempo de prática ao conforto de quem joga. O jogo não substitui aconselhamento especializado.
+As mãos e as teclas têm números além de cores. O modo Exploração permite praticar sem perseguição. Em **Som e aspeto**, podes ajustar o volume, desligar o som e escolher entre a moldura escura e a clara. O texto a escrever aparece sempre sobre fundo claro.
+
+Em **Leitura e conforto**, cada perfil pode escolher:
+
+1. tamanho do texto, espaço e tipo de letra;
+2. mostrar só a palavra atual;
+3. esconder medidas ou dicas dos dedos;
+4. acalmar a cena, com menos movimento e decoração.
+
+As opções descrevem necessidades e não pedem nem guardam qualquer diagnóstico. Ficam no perfil e no histórico exportado. A primeira versão ainda não foi testada com crianças com dislexia ou outros perfis de neurodivergência. Os tipos de letra especiais são uma preferência possível, sem benefício geral demonstrado.
+
+Faz pausas e ajusta o tempo de prática ao conforto de quem joga. O jogo não substitui aconselhamento especializado.
 
 ## Reportar um problema
 
@@ -56,5 +67,7 @@ Abre um issue no repositório e indica o sistema operativo, o navegador, o esque
 ## Licença e origem
 
 O projeto é disponibilizado sob [CC0 1.0 Universal](LICENSE), relativamente aos direitos que quem o disponibiliza possa validamente renunciar ou licenciar. Pode ser usado, alterado e distribuído, incluindo para fins comerciais, sem obrigação de atribuição. É fornecido sem garantias, nos termos da licença e na medida permitida por lei. A CC0 não elimina direitos de terceiros nem obrigações legais que possam aplicar-se.
+
+Os três tipos de letra incluídos no jogo são uma exceção à CC0. Conservam a SIL Open Font License 1.1, com os [textos completos](docs/licencas).
 
 A [nota de direitos e recursos](docs/direitos.md) descreve a proveniência conhecida e os pontos que ainda precisam de confirmação. A [bibliografia](docs/referencias.md) reúne as fontes identificadas nas pesquisas. As referências a estudos não transferem direitos sobre os respetivos artigos.

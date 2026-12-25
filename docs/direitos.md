@@ -16,7 +16,14 @@ A progressão foi revista depois de uma pesquisa sobre o ensino da digitação. 
 
 - **Referências visuais da personagem.** Segundo a pessoa que encomendou o projeto, as imagens fornecidas na conversa foram geradas a seu pedido com Nano Banana 3. Serviram como referência. Os ficheiros originais dessas imagens não estão incluídos separadamente neste repositório. A proveniência exata da imagem de origem usada pelo serviço, os seus termos aplicáveis e eventuais direitos de terceiros não foram verificados nesta conversa.
 - **Desenhos no jogo.** Lume, cenários e criaturas são desenhados pelo código no HTML. A imagem em `imagens/jogo.png` é uma captura da aplicação.
-- **Sons.** O HTML contém três efeitos sonoros codificados no próprio ficheiro. Foram incorporados durante o desenvolvimento com ferramentas de geração de áudio e posteriormente adaptados. O registo disponível não estabelece de forma suficiente a proveniência de cada efeito nem os termos específicos aplicáveis. Antes da publicação, confirma os termos e direitos de distribuição de todos os efeitos ou substitui-os por efeitos cuja distribuição sob os termos pretendidos esteja confirmada.
+- **Sons.** O HTML contém três efeitos sonoros codificados no próprio ficheiro. Substituem os anteriores, cuja proveniência não estava confirmada. As páginas de origem, consultadas em 25 de dezembro de 2026, indicam a licença CC0 1.0. Os sons foram convertidos para WAV mono e ajustados no volume.
+  1. Porta aberta e memória recuperada: `keys_04.ogg`, de rubberduck, em [100 CC0 metal and wood SFX](https://opengameart.org/content/100-cc0-metal-and-wood-sfx).
+  2. Captura: `monster_16.ogg`, de rubberduck, em [80 CC0 creature SFX #2](https://opengameart.org/content/80-cc0-creture-sfx-2).
+  3. Toque de tecla: `keypress-016.wav`, de unicaegames, em [Keyboard Soundpack #1](https://opengameart.org/content/keyboard-soundpack-1-typing-and-single-keystrokes).
+- **Tipos de letra.** O HTML inclui três tipos de letra de terceiros, obtidos em 25 de dezembro de 2026 nos pacotes Fontsource 6.0.0 e usados sem alterações. Não estão abrangidos pela CC0. Conservam a SIL Open Font License 1.1, que permite usar, incluir e redistribuir, mas não vender os tipos de letra isoladamente. Quem redistribuir o jogo deve manter os avisos no início do HTML e os textos das licenças.
+  1. Atkinson Hyperlegible, Copyright 2020 Braille Institute of America, Inc. [Licença](licencas/atkinson-hyperlegible-OFL.txt).
+  2. Lexend, Copyright 2018 The Lexend Project Authors. [Licença](licencas/lexend-OFL.txt).
+  3. OpenDyslexic, Copyright 2019 Abbie Gonzalez. [Licença](licencas/opendyslexic-OFL.txt).
 - **Bibliotecas e serviços.** O HTML entregue funciona sem bibliotecas de terceiros ou serviços externos em tempo de execução. Os estudos citados são fontes de investigação, não componentes do jogo.
 
 A indicação de uma licença para o projeto não garante, por si só, a situação jurídica de todos os recursos. Os pontos de proveniência ainda não confirmados devem ser resolvidos antes de distribuir o pacote como integralmente coberto pela CC0.

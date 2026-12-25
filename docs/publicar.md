@@ -4,7 +4,7 @@ A publicação é opcional. O jogo funciona ao abrir o ficheiro `index.html` no 
 
 ## Antes de publicar
 
-1. Confirma os direitos dos efeitos sonoros, conforme indicado em [Direitos e recursos](direitos.md).
+1. Lê os pontos ainda por confirmar em [Direitos e recursos](direitos.md).
 2. Verifica que o repositório não contém históricos exportados nem outros dados pessoais.
 3. Tem em conta que as outras páginas publicadas na mesma conta partilham o endereço `github.io` e podem conseguir ler os dados guardados pelo jogo.
 
