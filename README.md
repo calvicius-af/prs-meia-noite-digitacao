@@ -47,7 +47,7 @@ Ao usar uma versão publicada, o navegador comunica com o alojamento para descar
 
 ## Acessibilidade e cuidados
 
-As mãos e as teclas têm números além de cores. O modo Exploração permite praticar sem perseguição e o som pode ser desligado. Faz pausas e ajusta o tempo de prática ao conforto de quem joga. O jogo não substitui aconselhamento especializado.
+As mãos e as teclas têm números além de cores. O modo Exploração permite praticar sem perseguição. Em **Som e aspeto**, podes ajustar o volume, desligar o som e escolher entre a moldura escura e a clara. O texto a escrever aparece sempre sobre fundo claro. Faz pausas e ajusta o tempo de prática ao conforto de quem joga. O jogo não substitui aconselhamento especializado.
 
 ## Reportar um problema
 

@@ -2,117 +2,104 @@
 <html lang="pt-PT"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,"><title>Meia-Noite · O minuto perdido</title>
 <style>
-*{box-sizing:border-box} :root{--ink:#172a42;--soft:#51657a;--line:#d5dfe6;--sea:#006f68;--hot:#fa603b}
-body{margin:0;color:var(--ink);background:#f5f7f8;font:16px/1.45 system-ui,sans-serif}
-button,select{cursor:pointer;color:inherit;font:inherit;font-weight:650;border:1px solid var(--line);border-radius:11px;background:white;padding:9px 14px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-button:hover,button.sel{background:#e2f5ef;color:#00665e;border-color:#94d4c6}button:active{transform:translateY(2px)}:focus-visible{outline:3px solid #377ecb;outline-offset:2px}
-header{background:white;border-bottom:1px solid var(--line)}
+/* Cores. A moldura (--frame-*) envolve o jogo. A folha (--sheet-*) é a superfície clara onde se lê.
+   Contraste mínimo: 4,5:1 no texto e 3:1 nos contornos dos controlos. */
+:root{color-scheme:light;
+--page:#1b1430;--header:#120d22;--frame-text:#f6eedd;--frame-muted:#cfc4de;--frame-edge:#8a7bab;--frame-hover:#3a2c5c;--gold:#ffcf70;
+--copper:#b9782a;--sheet:#f7edd8;--ink:#2a1b33;--muted:#5a4560;--edge:#8b7257;--accent:#5b2f86;--on-accent:#fff;--tint:#e9dbf0;--control:#fffaf0;--error:#a3201c;
+--focus-frame:#7cb8ff;--focus-sheet:#1f5fae;--serif:Georgia,'Iowan Old Style','Noto Serif',serif;--scene:clamp(112px,22vh,230px)}
+:root[data-theme=claro]{--page:#f3edf7;--header:#fffdf8;--frame-text:#2a1b33;--frame-muted:#5a4560;--frame-edge:#80708f;--frame-hover:#e3d6ee;--gold:#5b2f86;--sheet:#fffdf8;--control:#fff;--focus-frame:#1f5fae}
+
+/* Base */
+*{box-sizing:border-box}
+body{margin:0;color:var(--frame-text);background:var(--page);font:16px/1.45 system-ui,sans-serif}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif);letter-spacing:-.3px;line-height:1.2}
+svg{vertical-align:middle;flex-shrink:0}canvas{image-rendering:pixelated}
+small{font-size:13px;font-weight:550}
+button,select{cursor:pointer;font:inherit;font-weight:650;color:inherit;border:1.5px solid transparent;border-radius:11px;background:none;padding:9px 14px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:active{transform:translateY(2px)}
+:focus-visible{outline:3px solid var(--focus-frame);outline-offset:2px}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#warning{background:#ffe5cb;color:#331a00;text-align:center}#warning:not(:empty){padding:6px 12px}
+
+/* Cabeçalho */
+header{background:var(--header);border-bottom:1px solid var(--frame-edge)}
 main,.bar{width:min(1140px,94%);margin:auto}
-.bar,.row,nav,.metrics,.logo,.tools,footer,.metric{display:flex;align-items:center;gap:12px}
-.bar,.row,footer{justify-content:space-between}.bar{height:70px}
-.logo{font-size:30px;font-weight:950;letter-spacing:-1.6px;gap:6px;line-height:1}.logo canvas{width:53px;height:40px}
-svg{vertical-align:middle;flex-shrink:0}nav{gap:4px}nav button,footer button{border-color:transparent;background:none;color:var(--soft);font-size:14px}
-nav button:first-child{color:var(--sea);background:#e4f6f1}
-.tools{gap:8px;font-size:14px}.gem{font-weight:800;margin-right:8px;display:flex;gap:6px;align-items:center}
-#sound{padding:10px}.top{margin:20px 0 15px}h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,2.4vw,32px);letter-spacing:-1.1px;line-height:1.22}
-.tag{color:var(--sea);font-weight:800;letter-spacing:1.6px;font-size:12px;display:block;margin-bottom:5px;text-transform:uppercase}
-.metrics{gap:0}.metric{padding:0 23px;border-left:1px solid var(--line);gap:10px}.metric:first-child{border:0}.metric:last-child{padding-right:4px}
-.metric b{font-size:21px;line-height:1.25;display:block;font-variant-numeric:tabular-nums}
-small,.small{color:var(--soft);font-size:13px;font-weight:550}
-.panel,dialog{background:white;border:1px solid var(--line);border-radius:20px;box-shadow:0 4px 0 #1a384509,0 6px 20px #1a384506}
-.panel{overflow:hidden;text-align:center;position:relative}
-canvas{image-rendering:pixelated}#scene{width:100%;display:block;height:clamp(130px,21vh,224px)}
-#count{position:absolute;top:14px;right:16px;background:#ffffffea;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:750}
-#track{height:5px;background:#dfebec}#fill{height:100%;background:#12bba5;transition:width .15s}
-#prompt{display:flex;align-items:center;justify-content:center;height:2.27em;font:bold clamp(25px,3vw,40px)/1.4 monospace;white-space:pre}
-#prompt span{width:.94em;border-radius:.18em}
-.done{color:#00786d;background:#e6f8f2}.now{background:var(--ink);color:white;box-shadow:0 4px 0 #fa734a}.space{color:#788999}.now.space{color:white}
-#hint{min-height:36px;font-size:15px;color:var(--soft);padding:0 8px 14px}
-#hint strong{color:var(--sea)}#hint.err{color:#ad3020;font-weight:700}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+.logo{display:flex;align-items:center;gap:6px;font:700 26px/1 var(--serif);letter-spacing:-.5px}.logo canvas{width:53px;height:40px}
+:root[data-theme=claro] .logo canvas{background:#1b1430;border-radius:8px}
+nav{display:flex;gap:4px}nav button,footer button{font-size:14px;padding:8px 10px}
+nav button:first-child,nav button:hover,.tools button:hover,footer button:hover{background:var(--frame-hover)}
+.tools{display:flex;gap:8px;font-size:14px}.tools button{border-color:var(--frame-edge);min-height:42px;padding:4px 12px}
+#user span{display:block;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+#user small{display:block;overflow:hidden;text-overflow:ellipsis;font-size:12px;color:var(--gold)}
+
+/* Título da sala e medidas */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:12px 0 4px}
+h1{font-size:27px}.tag{display:block;font-size:14px;font-weight:700;color:var(--gold)}
+.metrics{display:flex;align-items:center;gap:22px}.metric{display:flex;align-items:center;gap:10px}.metric small{color:var(--frame-muted)}
+.metric b{display:block;font-size:21px;line-height:1.25;font-variant-numeric:tabular-nums;white-space:nowrap}
+#switch{background:#ffcf70;color:#23162f;border-color:#b9782a;border-radius:20px;padding:7px 14px;font-size:14px}
+#switch:before{content:'◷';font-size:18px}#switch:after{content:'⌄'}#switch.hot{background:#ffd9e3;color:#7c1533;border-color:#c0476b}#switch.red{background:#822044;color:#fff;border-color:#e58aa6}
+#clue{width:100%;justify-content:flex-start;text-align:left;font:15px/1.35 var(--serif);padding:4px 0 8px;border:0;border-radius:6px}#clue:hover{text-decoration:underline}
+
+/* Cena e folha de escrita */
+.panel{border:3px solid var(--copper);border-radius:14px;overflow:hidden;background:var(--sheet);color:var(--ink);text-align:center}
+#stage,#sheet{position:relative}#scene{display:block;width:100%;height:var(--scene)}
+#pace,#count,#toast{position:absolute;top:8px;background:#110d22ee;color:#fff;border:1px solid #ffffff66;border-radius:20px;padding:3px 11px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+#pace{left:12px}#count{right:12px}#pace.danger{background:#981037}#toast{left:50%;transform:translateX(-50%);color:#ffd375}#toast:empty{display:none}
+#track{height:5px;background:#dfe3e8}#fill{height:100%;background:#d9822b;transition:width .15s}
+#steps6{display:flex;justify-content:center;align-items:center;gap:10px;padding-top:8px;font-size:14px;font-weight:650;color:var(--muted)}#steps6:empty{display:none}
+#steps6 span{padding:2px 9px;border-radius:8px}#steps6 i{font:18px/1 system-ui}#steps6 [aria-current]{background:var(--tint);color:var(--accent);outline:1.5px solid var(--accent)}
+#prompt{display:flex;align-items:center;justify-content:center;height:1.9em;font:bold clamp(25px,3vw,40px)/1.4 monospace;white-space:pre}
+#prompt span{width:.94em;border-radius:.18em}.space{color:var(--muted)}.done{background:var(--tint);color:var(--accent)}.now{background:var(--accent);color:var(--on-accent);box-shadow:0 4px var(--copper)}
+#hint{padding:2px 12px 10px;font-size:16px;color:var(--muted)}#hint strong{color:var(--accent)}#hint.err{color:var(--error);font-weight:700}
 #capture{position:absolute;left:50%;bottom:1px;width:2px;height:2px;opacity:0;pointer-events:none}
-#deck{display:grid;grid-template-columns:1fr 5.25fr 1fr;align-items:center;gap:1.6%;margin:20px 0 12px}
-.hand{text-align:center;font-size:13px;color:var(--soft);font-weight:650}.hand svg{width:100%;display:block;margin:0 auto 6px;max-width:145px}
+
+/* Teclado e mãos. A largura acompanha a altura disponível para caber sem deslocar. */
+#deck{display:grid;grid-template-columns:1fr 5.25fr 1fr;align-items:center;gap:1.6%;margin:14px auto 6px;max-width:min(100%,max(560px,calc((100vh - var(--scene) - 385px)*4.2)))}
+.hand{text-align:center;font-size:13px;font-weight:650}.hand svg{display:block;width:100%;max-width:145px;margin:0 auto 6px}
 #keyboard{position:relative;aspect-ratio:3;container-type:inline-size}
-.key{position:absolute;display:flex;align-items:center;justify-content:center;color:#23374c;font-size:2cqw;line-height:1;font-weight:700;background:var(--bg,#e6ebf0);border:1px solid #26384a30;border-radius:1cqw;box-shadow:0 .36cqw 0 #acbbc6}
-.key i{font:650 1.12cqw system-ui;position:absolute;bottom:.22cqw;right:.43cqw;opacity:.78}.key.mod{font-size:1.45cqw;color:#46596c}.key.home:after{content:'';position:absolute;bottom:.54cqw;width:1.6cqw;height:.32cqw;border-radius:1em;background:currentColor}
-.key.on{background:#ff714a;color:#1c2335;outline:2px solid #973418;box-shadow:0 .45cqw 0 #9c3d22;transform:translateY(-2px)}
-.key.held{background:#18435c;color:white;transform:translateY(2px)}
+.key{position:absolute;display:flex;align-items:center;justify-content:center;padding:0 1.1cqw .7cqw 0;color:#23374c;background:var(--bg,#e6ebf0);border:1px solid #5d5470;border-radius:1cqw;box-shadow:0 .36cqw 0 #8e9db0;font-size:2cqw;font-weight:700;line-height:1}
+.key i{position:absolute;right:.35cqw;bottom:.2cqw;font:650 max(1.3cqw,9px) system-ui}
+.key.mod{padding:0;font-size:1.45cqw;color:#2f3c4c}.key.home:after{content:'';position:absolute;left:calc(50% - 1.3cqw);bottom:.5cqw;width:1.6cqw;height:.32cqw;border-radius:1em;background:currentColor}
+.key.on{background:#ff714a;color:#1c2335;outline:2px solid #973418;box-shadow:0 .45cqw 0 #9c3d22;transform:translateY(-2px)}.key.held{background:#18435c;color:#fff;transform:translateY(2px)}
 .enter{clip-path:polygon(0 0,100% 0,100% 100%,17% 100%,17% 48%,0 48%);border-radius:.7cqw;background:#cedae4}
-footer{border-top:1px solid var(--line);margin:14px 0;padding-top:7px;flex-wrap:wrap;gap:4px}footer button{padding:7px}
-dialog{color:inherit;width:min(600px,95vw);max-height:88vh;padding:24px}dialog::backdrop{background:#0e223c80;backdrop-filter:blur(4px)}
-dialog h2{letter-spacing:-.7px}dialog p,dialog h3{margin:14px 0}dialog p{color:#475c70}dialog .row{flex-wrap:wrap}
-.primary{color:white;background:#06786e;border-color:#06786e}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:7px;margin:12px 0}
-.grid button{justify-content:space-between;text-align:left;font-size:14px}.grid button:disabled{opacity:.6;cursor:default}
-table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:7px 3px;border-bottom:1px solid var(--line)}
-.big{text-align:center;font-size:29px;font-weight:850;margin:15px 0;color:var(--sea)}
-#warning{background:#ffe5cb;text-align:center}#toast{position:absolute;left:16px;top:14px;background:#172a42;color:white;padding:5px 13px;border-radius:20px;font-weight:bold;font-size:14px}#toast:empty{display:none}
-@media(max-height:800px){.top{margin:12px 0}.bar{height:60px}#deck{margin:16px auto 8px;max-width:1020px}#prompt{height:2em}footer{margin:10px 0;padding-top:5px}#scene{height:19vh}}
-@media(max-width:900px){.bar{flex-wrap:wrap;height:auto;padding:9px 0;gap:7px}nav{order:3;width:100%;justify-content:center}nav button{padding:6px}#deck{grid-template-columns:1fr 1fr}#keyboard{grid-column:1/3;grid-row:1}.hand{display:flex;align-items:center;justify-content:center;gap:8px}.hand svg{width:80px;margin:8px 0}.metric{padding:0 10px}.metric svg{display:none}}
-@media(max-width:640px){.top{display:block;margin:12px 0}.metrics{margin-top:8px;justify-content:space-between}.metric{padding:0;border:0}.metric b{font-size:16px;display:inline;margin-right:4px}.logo{font-size:23px}.logo canvas{width:38px;height:29px}.tools{gap:4px}.tools button{padding:7px}.gem{margin:0}nav button,footer button{font-size:12px;gap:4px}#scene{height:120px}.hand{flex-direction:column;gap:0}#hint{font-size:13px}dialog{padding:16px}footer small{width:100%}}
+footer>div{display:flex;flex-wrap:wrap;gap:6px}footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;border-top:1px solid var(--frame-edge);margin:8px 0;padding-top:4px}footer small{color:var(--frame-muted)}
+
+/* Janelas */
+dialog{background:var(--sheet);color:var(--ink);border:2px solid var(--copper);border-radius:18px;width:min(680px,94vw);max-height:90vh;padding:0 26px 26px}
+dialog::backdrop{background:#0e0a1ccc}dialog :focus-visible{outline-color:var(--focus-sheet)}
+#modal>.row{position:sticky;top:0;z-index:2;background:var(--sheet);justify-content:space-between;flex-wrap:nowrap;padding:18px 0 12px;border-bottom:1.5px solid var(--edge)}
+dialog p,dialog h3{margin:14px 0}dialog p,dialog small{color:var(--muted)}#body .row{margin-top:16px}#body>button{margin-top:14px}
+dialog button,dialog select,dialog input{background:var(--control);color:var(--ink);border:1.5px solid var(--edge)}
+dialog button:hover,dialog button.sel{background:var(--tint);border-color:var(--accent)}dialog button.sel{outline:2px solid var(--accent);outline-offset:-3px}dialog button.sel:focus-visible{outline:3px solid var(--focus-sheet);outline-offset:2px}
+dialog .primary,dialog .primary:hover{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+dialog button:disabled{cursor:default;background:none;border-style:dashed;color:var(--muted)}#close{padding:5px 11px}
+dialog input,dialog select{font:inherit;padding:9px;border-radius:8px;max-width:100%}dialog label{display:block;margin:14px 0 6px}dialog input[type=range]{width:min(320px,100%);padding:0;accent-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:16px 0}.grid:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid button{justify-content:space-between;text-align:left;font-size:14px;min-height:46px;overflow-wrap:anywhere}.grid .swatch{justify-content:flex-start;gap:12px}.swatch span{width:17px;height:17px;border:1px solid #444;border-radius:4px}
+.stagescore{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}.stagescore button{font-size:14px;padding:7px 10px}
+details{border:1.5px solid var(--edge);border-radius:10px;margin:8px 0;padding:2px 12px}summary{cursor:pointer;font-weight:650;padding:9px 0}details[open]{padding-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:10px}td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--edge)}td button{padding:4px 8px}
+.big{text-align:center;font-size:29px;font-weight:850;margin:15px 0;color:var(--accent)}.folio{display:flex;justify-content:space-between;font-size:14px;color:var(--accent);margin-top:12px}
+blockquote,.demo{background:var(--tint);border-radius:10px}blockquote{margin:14px 0;padding:14px}.demo{padding:10px;text-align:center;font-weight:700}
+.trophy,.pagelet,.figure{background:var(--control);border:1.5px solid var(--edge);border-radius:12px;padding:12px}.trophy.won{border-color:var(--copper);border-width:2.5px}.trophy small{display:block;margin:4px 0}.trophy button{padding:5px 10px;font-size:13px}.trophy b,.pagelet b{color:var(--accent)}
+.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}.figure b{display:block;font-size:24px;color:var(--accent)}
+.pagelet{text-align:center}.pagelet h3{margin:6px 0 0}.pagelet p{margin:6px 0;font-size:14px}.pagelet b{font-size:13px}.pagelet canvas{display:block;width:100%;height:142px;object-fit:contain}.pagelet canvas.mystery{filter:grayscale(1) brightness(.42)}
+.look,.sceneCard,.pagelet canvas,.request canvas{background:radial-gradient(ellipse at 40% 40%,#473c69,#1a1630);border-radius:13px}.look{margin-top:14px;padding:4px}
+.sceneCard,.steps,.homeRow{display:flex;align-items:center;gap:8px}.steps,.homeRow{flex-wrap:wrap;justify-content:center}.sceneCard{padding:14px;margin-top:14px;color:#ffe09a}.sceneCard canvas{width:37%}.sceneCard p{color:#fff;margin-bottom:0}
+.grid .request{justify-content:flex-start;padding:7px}.request canvas{width:62px;flex-shrink:0}
+kbd{background:#eee9fb;color:#433067;border-radius:6px;box-shadow:0 3px #8f83b5;padding:8px 11px;font:bold 17px monospace}.homeRow small{display:block;font:12px system-ui;color:inherit}.homeRow .anchor{background:#ffd471;text-decoration:underline;text-underline-offset:3px}.homeRow kbd:nth-child(4){margin-right:15px}
+
+/* Ecrãs baixos e estreitos */
+@media(max-height:720px) and (min-width:901px){.bar{min-height:54px}.top{margin:5px 0 0}h1{font-size:23px}#clue{padding:0 0 5px}#deck{margin-top:10px;max-width:min(100%,max(560px,calc((100vh - var(--scene) - 357px)*4.2)))}footer{margin:4px 0}}
+@media(max-width:1210px){nav button svg{display:none}nav button{padding:8px 7px}#user span{max-width:90px}}
+@media(max-width:900px){.bar{flex-wrap:wrap;padding:9px 0;gap:7px}nav{order:3;width:100%;justify-content:center;flex-wrap:wrap}#scene{height:clamp(110px,19vw,170px)}
+.metrics{gap:14px}.metric svg{display:none}#deck{grid-template-columns:1fr 1fr;max-width:none}#keyboard{grid-column:1/3;grid-row:1}.hand svg{width:80px;margin:8px auto 4px}}
+@media(max-width:640px){.top{display:block}.metrics{justify-content:space-between;gap:8px;margin:8px 0}.metric b{font-size:16px}.logo{font-size:19px;gap:0}.logo canvas{width:37px;height:28px}#user small{display:none}nav button,footer button{font-size:13px;padding:7px 6px}
+#steps6{font-size:12px;gap:3px}#hint{font-size:14px}#toast{top:34px;font-size:12px}dialog{padding:0 14px 16px}.grid:has(>:nth-child(3):last-child){grid-template-columns:1fr}.summary{grid-template-columns:1fr 1fr}.sceneCard{flex-direction:column}.homeRow{gap:3px}.homeRow kbd{padding:6px}.homeRow kbd:nth-child(4){margin-right:5px}.key i{font-size:8px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-:root{--ink:#221e3c;--soft:#595773;--line:#dcdbe7;--sea:#6544a9}
-body{background:#f5f4fa}.logo{color:#2a214c;letter-spacing:-1.3px;font-size:26px}.logo canvas{width:53px;height:40px}
-nav button:first-child,button:hover,button.sel{background:#ede8fd;color:#523395;border-color:transparent}
-.primary{background:#593b99;border-color:#593b99}.big{color:#603ca5}.tag{color:#6648a5}
-#user span{display:block;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#switch{font-size:13px;border-radius:20px;padding:6px 12px;color:#56379a;background:#ede8ff;border-color:#c4b8e3}
-#switch:before{content:'◷';font-size:18px}#switch:after{content:'⌄'}#switch.hot{background:#ffe5ee;color:#982240;border-color:#da9eb6}
-#pace,#count,#toast{position:absolute;background:#110d22de;color:#fff;border:1px solid #ffffff44;top:10px;font-size:13px;padding:4px 11px;border-radius:20px;font-variant-numeric:tabular-nums}
-#pace{left:12px}#pace.danger{background:#981037}#toast{left:50%;transform:translateX(-50%);color:#ffd375}
-#fill{background:#e8a139}.now{background:#412871;box-shadow:0 4px #ffae46}.done{background:#efeafa;color:#604294}
-#timer{white-space:nowrap}.metric{padding:0 16px}
-#close{padding:5px 11px}dialog input,dialog select{border:1px solid #c9c4da;padding:9px;font:inherit;border-radius:8px;max-width:100%}
-dialog button.sel{border:1px solid #7854be}.trophy{border:1px solid #dedbe9;border-radius:12px;padding:12px;background:#faf9fd}
-.trophy.won{border-color:#e4b974;background:#fffaed}.trophy small{display:block;margin:4px 0}
-.trophy button{padding:5px 10px;font-size:13px}.trophy b{color:#563895}
-blockquote{background:#f1edfc;margin:14px 0;padding:14px;border-left:4px solid #7e54bf;border-radius:4px}
-dialog .row{gap:7px}.grid button{overflow-wrap:anywhere}
-@media(max-width:1020px){nav button{padding:8px}.metric{padding:0 9px}.metric svg{display:none}.logo{font-size:22px}#user span{max-width:72px}}
-@media(max-width:900px){.metrics{flex-wrap:wrap;justify-content:flex-end;gap:4px}nav button{padding:6px}#switch{padding:2px 6px}}
-@media(max-width:640px){.bar{width:97%}.logo{font-size:19px;gap:0}.logo canvas{width:37px;height:28px}.metric{padding:0 3px}.metrics{justify-content:space-between}.metric b,.metric small{display:block}.metric small{font-size:11px}nav{gap:0}nav button svg{display:none}nav button{font-size:12px;padding:6px}#switch{font-size:11px}#pace,#toast,#count{font-size:10px;padding:2px 5px}#toast{top:32px}.tools{gap:3px}#user span{max-width:64px}}
-#user small{display:block;color:#644090;overflow:hidden;text-overflow:ellipsis;font-size:11px}
-@media(min-width:1100px){#user span{max-width:155px}}
-@media(max-width:640px){#user small{display:none}}
-#scene{height:clamp(165px,23vh,225px)}
-@media(max-height:830px){footer{margin-top:5px;padding-top:4px}#deck{margin-top:15px}#scene{height:clamp(150px,21vh,184px)}}
-nav button{padding:9px 10px}
-.folio{display:flex;justify-content:space-between;font-size:14px;color:#66449a;margin-top:12px}
-.pagelet{background:#fffaed;border:1px solid #e8d9bf;border-radius:12px;padding:12px;text-align:center}
-.pagelet canvas{background:#302343;border-radius:10px;width:100%;height:100px;object-fit:contain;display:block}
-.pagelet .mystery{filter:grayscale(1) brightness(.42)}
-.pagelet h3{margin:6px 0 0}.pagelet p{margin:6px 0;font-size:14px}.pagelet b{font-size:12px;color:#81473a}
-#switch.red{background:#822044;color:#fff}
-@media(max-width:1120px){nav button{padding:7px 5px}nav button svg{display:none}}
-@media(max-width:900px){#scene{height:19vw;min-height:110px}}
-@media(max-width:640px){nav{flex-wrap:wrap}nav button{font-size:11px;padding:5px 4px}#scene{height:113px}#toast{font-size:10px;top:3px;max-width:37%;line-height:1.2}}
-.look,.sceneCard,.pagelet canvas,.request canvas{background:radial-gradient(ellipse at 40% 40%,#473c69,#1a1630);border-radius:13px}
-.look{margin-top:12px;padding:4px}.sceneCard,.steps,.homeRow,.request{display:flex;align-items:center;gap:8px}.steps,.homeRow{flex-wrap:wrap;justify-content:center}
-.sceneCard{color:#ffe09a;padding:14px;margin-top:12px}.sceneCard canvas{width:37%}.sceneCard p{color:white;margin-bottom:0}
-.request canvas{width:62px;flex-shrink:0}.grid .request{justify-content:flex-start;padding:7px}
-.homeRow kbd,.steps kbd{background:#eee9fb;padding:8px 11px;color:#433067;font:bold 17px monospace;box-shadow:0 3px #c2b9db;border-radius:6px}
-.homeRow small{display:block;font:12px system-ui}.homeRow .anchor{background:#ffd471;text-decoration:underline;text-underline-offset:3px}
-.homeRow kbd:nth-child(4){margin-right:15px}.demo{padding:10px;text-align:center;color:#543985;background:#f3eefb;border-radius:10px;font-weight:bold}
-summary{cursor:pointer;font-weight:650}#clue{border:0;background:#f0ecfa;border-radius:8px;padding:6px 12px;font-size:13px;line-height:1.35;color:#4f3979;width:100%;margin-bottom:10px;font-weight:550}
-#clue:hover{background:#e8e1fa}
-.pagelet canvas{height:142px;image-rendering:auto;object-fit:contain}
-.pagelet canvas.mystery{filter:grayscale(1) brightness(.42)}
-.pagelet p{font-size:14px}.pagelet h3{line-height:1.2}
-nav{gap:0}nav button{padding:8px 7px}
-@media(min-width:900px) and (max-width:1210px){nav button svg{display:none}.bar{gap:3px}nav button{font-size:13px;padding:7px 5px}}
-@media(max-width:600px){.homeRow{gap:3px}.homeRow kbd{padding:6px}.homeRow kbd:nth-child(4){margin-right:5px}.sceneCard{flex-direction:column}#clue{font-size:12px}}
-@media(max-height:850px) and (min-width:910px){.top{margin:8px 0}.bar{height:58px}#clue{padding:4px;margin-bottom:6px}}
-#steps6{display:flex;justify-content:center;align-items:center;gap:10px;font-size:13px;font-weight:650;color:#5a6981;margin-top:8px}
-#steps6:empty{display:none}#steps6 span{padding:2px 9px;border-radius:8px}#steps6 i{font:18px/1 system-ui;color:#74869a}
-#steps6 [aria-current]{background:#e2f5ef;color:#00665e;font-weight:800}
-#steps6:not(:empty)+#prompt{height:1.88em}
-.stagescore{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 4px}.stagescore button{font-size:14px;padding:7px 10px}
-.pagelet canvas,.request canvas,.sceneCard canvas{image-rendering:pixelated}
-@media(max-width:600px){#steps6{font-size:11px;gap:3px}#steps6 span{padding:2px 4px}}
-@media(max-height:800px){#steps6{margin-top:4px}#steps6:not(:empty)+#prompt{height:1.67em}}
-#steps6 [aria-current]{background:#eee9fb;color:#523395}
-@media(min-width:901px) and (max-height:760px){#deck{max-width:890px;margin-top:8px}#hint{padding-bottom:7px;min-height:28px}.top{margin:5px 0}.bar{height:54px}footer{margin-top:5px}}
-@media(min-width:1050px) and (min-height:860px){#scene{height:min(200px,22vh)}}
-@media(max-height:820px) and (min-width:901px){#pace,#count{font-size:12px;padding:2px 9px;top:6px}}
 </style>
 <header><div class="bar">
 <div class="logo"><canvas id="brand" width="32" height="24"></canvas>Meia-Noite</div>
@@ -127,15 +114,15 @@ nav{gap:0}nav button{padding:8px 7px}
 <div class="metric" data-icon="fire"><div><b id="combo">0</b><small>Sequência</small></div></div>
 </div></div>
 <button id="clue" title="Ver no diário"></button><section class="panel" onclick="focusGame()">
-<canvas id="scene" width="570" height="100" aria-label="Corredor da mansão"></canvas><div id="pace"></div><div id="count"></div><div id="toast"></div>
-<div id="track"><div id="fill"></div></div>
-<div id="steps6"></div><div id="prompt"></div><div id="hint" role="status"></div>
-<textarea id="capture" aria-label="Escreve a sequência indicada" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+<div id="stage"><canvas id="scene" width="570" height="100" aria-label="Corredor da mansão"></canvas><div id="pace"></div><div id="count"></div><div id="toast"></div>
+<div id="track"><div id="fill"></div></div></div>
+<div id="sheet"><div id="steps6"></div><div id="prompt"></div><div id="hint" role="status"></div>
+<textarea id="capture" aria-label="Escreve a sequência indicada" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea></div>
 </section>
 <div id="deck"><div class="hand" id="left"></div><div id="keyboard"></div><div class="hand" id="right"></div></div>
-<footer><div><button data-icon="help" onclick="help()">Como jogar</button><button data-icon="reset" onclick="restart()">Recomeçar</button></div><small id="layout"></small><button data-icon="pause" onclick="pause()">Pausa · Esc</button></footer>
+<footer><div><button data-icon="help" onclick="help()">Como jogar</button><button data-icon="reset" onclick="restart()">Recomeçar</button><button data-icon="sound" onclick="preferences()">Som e aspeto</button></div><small id="layout"></small><button data-icon="pause" onclick="pause()">Pausa · Esc</button></footer>
 </main>
-<dialog id="modal"><div class="row"><h2 id="heading"></h2><button aria-label="Fechar" id="close" onclick="resume()">✕</button></div><div id="body"></div></dialog>
+<dialog id="modal" aria-labelledby="heading"><div class="row"><h2 id="heading"></h2><button aria-label="Fechar" id="close" onclick="resume()">✕</button></div><div id="body"></div></dialog>
 <input type="file" id="file" accept=".json,application/json" hidden>
 <script>
 'use strict';
@@ -712,7 +699,7 @@ frame=requestAnimationFrame(paint)}
 const fresh=()=>({stars:L.map(()=>0),name:'',skin:0,keys:{},runs:[],echo:{},chase:false,title:-1,legacy:[],legacyStars:[]}),storage='meianoite.pt.6';
 // Todas as chaves do jogo começam por storagePrefix, para que "Apagar tudo" não deixe cópias.
 const storagePrefix='meianoite.',olderStorage=['meianoite.pt.5','meianoite.pt.4','meianoite.pt.3','meianoite.pt.2'],unreadablePrefix='meianoite.ilegivel.';
-const emptyData=()=>({version:3,players:[fresh()],active:0,sound:true,mac:/Mac/.test(navigator.platform)});
+const emptyData=()=>({version:3,players:[fresh()],active:0,sound:true,volume:1,theme:'noite',mac:/Mac/.test(navigator.platform)});
 let data=emptyData(),loadWarning='',saveBlocked=false;
 function P(){return data.players[data.active]}
 function save(){
@@ -801,7 +788,7 @@ function intro(i){return i?story[i-1]:'Inês desapareceu. Recupera um segundo po
 function diary(){
 let n=rooms();
 openBox('O minuto perdido','<div class="folio"><b>Diário de Lume</b><span>'+n+' / 60 segundos</span></div><blockquote>'+intro(0)+'</blockquote>'+
-chapters.map((c,i)=>'<details '+(Math.floor(Math.max(0,n-1)/6)==i?'open':'')+'><summary style="cursor:pointer;padding:8px 0"><b>'+(i+1)+' · '+(n>=i*6?c:'Capítulo fechado')+'</b></summary>'+story.slice(i*6,i*6+6).map((s,j)=>P().stars[i*6+j]?'<p><b>'+L[i*6+j][0]+'</b> · '+s+'</p>':'').join('')+'</details>').join('')+ending()+'<div class="row"><button onclick="requests()">Missões</button><button onclick="mapa()">Mansão</button><button class="primary" onclick="resume()">Continuar</button></div>')}
+chapters.map((c,i)=>'<details '+(Math.floor(Math.max(0,n-1)/6)==i?'open':'')+'><summary><b>'+(i+1)+' · '+(n>=i*6?c:'Capítulo fechado')+'</b></summary>'+story.slice(i*6,i*6+6).map((s,j)=>P().stars[i*6+j]?'<p><b>'+L[i*6+j][0]+'</b> · '+s+'</p>':'').join('')+'</details>').join('')+ending()+'<div class="row"><button onclick="requests()">Missões</button><button onclick="mapa()">Mansão</button><button class="primary" onclick="resume()">Continuar</button></div>')}
 function ending(){return rooms()==60&&prizes().length==9?'<blockquote><b>Epílogo · O bilhete de amanhã</b><p>Na estação, Inês conta as nove cores da chama. «Falta uma.» Sopra a vela. Na janela do comboio aparece a tua sombra, de mala na mão. Estendes-lhe o bilhete. Há três lugares marcados.</p></blockquote>':'<p>Recupera os 60 segundos e vence as nove missões para ler o epílogo.</p>'}
 function requests(){
 openBox('Missões dos guardiões','<p>Ajuda cada criatura a recuperar uma memória. Ganha uma chama exclusiva com pelo menos 95% de precisão e a última palavra ou grupo sem erros. Não há limite de tempo.</p><div class="grid">'+missions.map(([n,id,title,desc,cue,line,prize,color],i)=>'<button class="request" onclick="brief('+i+')"><canvas width="96" height="96" id="rq'+i+'"></canvas><span>'+title+'<br><small>'+(prizes().includes(i)?'★ '+prize:'Sala '+n+' · '+line.split(' ').at(-1))+'</small></span></button>').join('')+'</div><p>Podes experimentar qualquer missão já. Ao longo do percurso, cada convite aparece quando já conheces as teclas necessárias.</p>'+ending()+'<div class="row"><button onclick="diary()">Diário</button><button onclick="light(-1)">Vela original</button><button onclick="resume()">Continuar</button></div>');
@@ -809,7 +796,7 @@ missions.forEach((m,i)=>monster($('rq'+i).getContext('2d'),m[1],48,48,0,90))}
 function brief(i){
 let [n,id,title,desc,cue,line,prize,color,memo]=missions[i];
 let won=prizes().includes(i);
-openBox(title,'<div class="sceneCard"><canvas width="216" height="180" id="guest"></canvas><div><b>'+beasts[id][0]+'</b><p>'+desc+'</p></div></div><h3>'+cue+'</h3><div class="steps">'+[...new Set(line.split(' ').filter(Boolean))].map(s=>'<kbd>'+escapeText(s)+'</kbd>').join(' → ')+'</div><p>Chega aos 95% e termina sem erros em <b>'+escapeText(line.split(' ').at(-1))+'</b>. Treina ao teu ritmo.</p><blockquote><b style="color:#332444">Chama · '+prize+'</b>'+(won?'<p>'+memo+'</p><button onclick="light('+i+')">Usar esta chama</button>':'')+'</blockquote><div class="row"><button class="primary" onclick="launch('+i+')">'+(won?'Repetir':'Aceitar missão')+'</button><button onclick="requests()">Outras missões</button></div>');
+openBox(title,'<div class="sceneCard"><canvas width="216" height="180" id="guest"></canvas><div><b>'+beasts[id][0]+'</b><p>'+desc+'</p></div></div><h3>'+cue+'</h3><div class="steps">'+[...new Set(line.split(' ').filter(Boolean))].map(s=>'<kbd>'+escapeText(s)+'</kbd>').join(' → ')+'</div><p>Chega aos 95% e termina sem erros em <b>'+escapeText(line.split(' ').at(-1))+'</b>. Treina ao teu ritmo.</p><blockquote><b>Chama · '+prize+'</b>'+(won?'<p>'+memo+'</p><button onclick="light('+i+')">Usar esta chama</button>':'')+'</blockquote><div class="row"><button class="primary" onclick="launch('+i+')">'+(won?'Repetir':'Aceitar missão')+'</button><button onclick="requests()">Outras missões</button></div>');
 monster($('guest').getContext('2d'),id,108,90,0,172)}
 function launch(i){let m=missions[i];begin(m[0]-1,m[2],m[5])}
 function light(i){if(i==-1||prizes().includes(i)){P().light=i;save();resume()}}
@@ -966,7 +953,7 @@ function fx(i,volume=1,rate=1){
 if(!data.sound)return;
 unlockSound();bank[i]?.then(buffer=>{
 if(!buffer||!data.sound)return;
-let sound=audio.createBufferSource(),gain=audio.createGain();sound.buffer=buffer;sound.playbackRate.value=rate;gain.gain.value=volume;
+let sound=audio.createBufferSource(),gain=audio.createGain();sound.buffer=buffer;sound.playbackRate.value=rate;gain.gain.value=volume*data.volume;
 sound.connect(gain);gain.connect(audio.destination);
 if(i<2){for(let [delay,amount] of [[.084,.22],[.157,.13],[.241,.07]]){
 let tap=audio.createDelay(),level=audio.createGain();tap.delayTime.value=delay;level.gain.value=amount;
@@ -976,6 +963,15 @@ window.addEventListener('keydown',unlockSound,{capture:true});
 window.addEventListener('pointerdown',unlockSound,{capture:true});
 function audioButton(){$('sound').innerHTML=icon(data.sound?'sound':'mute');$('sound').title=data.sound?'Desligar som':'Ligar som';$('sound').setAttribute('aria-label',$('sound').title)}
 function audioToggle(){data.sound=!data.sound;audioButton();save();fx(2);focusGame()}
+const themes=['noite','claro'];
+function applyTheme(){document.documentElement.dataset.theme=data.theme}
+function preferences(){
+openBox('Som e aspeto','<label for="volume">Volume dos efeitos · <output id="level-out" for="volume"></output></label><input type="range" id="volume" min="0" max="100" step="10"><div class="row"><button id="mute"></button><button onclick="fx(0)">Ouvir exemplo</button></div><h3>Aspeto</h3><p>A folha onde lês é sempre clara. Escolhe a cor à volta.</p><div class="grid">'+[['noite','Noite na mansão'],['claro','Claro']].map(([id,name])=>'<button class="'+(data.theme==id?'sel':'')+'" aria-pressed="'+(data.theme==id)+'" onclick="setTheme(\''+id+'\')">'+name+(data.theme==id?' ✓':'')+'</button>').join('')+'</div><div class="row"><button class="primary" onclick="resume()">Continuar</button></div>');
+let slider=$('volume'),show=()=>{$('level-out').textContent=slider.value+'%';$('mute').textContent=data.sound?'Desligar som':'Ligar som'};
+slider.value=Math.round(data.volume*100);show();
+slider.oninput=()=>{data.volume=slider.value/100;show()};slider.onchange=()=>{save();fx(0)};
+$('mute').onclick=()=>{data.sound=!data.sound;audioButton();save();show();fx(2)}}
+function setTheme(id){data.theme=id;applyTheme();save();preferences();$('body').querySelector('.sel').focus()}
 function record(k,ok){let a=P().keys[k]??=[0,0];a[ok?0:1]++}
 function wrong(msg='Tenta de novo'){
 if(finished||modal.open)return;
@@ -1082,7 +1078,7 @@ result6()+beatText(pass)+
 function mapa(){
 let s='<div class="row"><button onclick="diary()">Diário</button><button onclick="requests()">Missões</button><button onclick="vaults()">Salas secretas · '+bag().items.length+'/10</button><button onclick="journal()">Livro de monstros</button></div><p>Abre cada porta com 90% de precisão. Aos 95% ganhas duas estrelas e aos 100% ganhas três. No fim de cada ala descobres uma pista.</p>';
 wings.forEach((name,z)=>{
-s+='<details '+(Math.floor(nextLevel()/6)==z?'open':'')+'><summary style="cursor:pointer;padding:9px;font-weight:700">'+name+' · '+P().stars.slice(z*6,z*6+6).filter(Boolean).length+'/6</summary><div class="grid">';
+s+='<details '+(Math.floor(nextLevel()/6)==z?'open':'')+'><summary>'+name+' · '+P().stars.slice(z*6,z*6+6).filter(Boolean).length+'/6</summary><div class="grid">';
 for(let i=z*6;i<z*6+6;i++){
 let a=P().stars[i],locked=i>nextLevel();s+='<button '+(locked?'disabled':i==nextLevel()?'class="sel"':'')+' onclick="begin('+i+')">'+(i+1)+'. '+L[i][0]+' <span>'+(locked?'–':a?'★'.repeat(a):'→')+'</span></button>'}s+='</div>'+(P().stars[z*6+5]?'<blockquote>'+story[z*6+5]+'</blockquote>':'')+'</details>'});
 openBox('Mansão · '+rooms()+' / 60',s+'<button onclick="training()">Treinar qualquer sala</button>')}
@@ -1130,7 +1126,7 @@ function handPanel(){
 let rows=reports();
 let ready=rows.filter(a=>a.hits+a.errors>=10);
 let focus=ready.sort((a,b)=>b.errors/(b.hits+b.errors)-a.errors/(a.hits+a.errors)||b.avg-a.avg)[0];
-return '<h3>Movimentos das mãos</h3><button onclick="movementMap()">Mapa de movimentos →</button><p>'+(focus?'Sugestão de treino · '+focus.name.toLowerCase()+' — '+focus.ranked.slice(0,3).map(a=>a[0]).join(' · '):'Escreve pares de letras para descobrir que movimentos merecem mais treino.')+'</p><table><tr><th>Movimento</th><th>Pares</th><th>Precisão</th><th>Intervalo</th></tr>'+rows.map((a,i)=>'<tr><td><button style="padding:5px" onclick="drill('+i+')">'+a.name+'</button></td><td>'+(a.hits+a.errors)+'</td><td>'+a.accuracy+'</td><td>'+(a.n>=3?Math.round(a.avg)+' ms':'—')+'</td></tr>').join('')+'</table><small>Escolhe uma linha para treinar. Contam os pares de minúsculas consecutivas, incluindo ç. O intervalo médio usa apenas transições corretas sem correção nem pausa. As mãos são as indicadas pelo teclado.</small><details><summary style="cursor:pointer;margin:10px 0">Ver pares e dedos</summary>'+rows.map(a=>'<h4>'+a.name+'</h4>'+a.ranked.slice(0,8).map(([k])=>{let [h,e,t,n]=transitions()[k];return '<button style="margin:2px;font-size:13px" onclick="drill('+groupOf(k)+',\''+k+'\')">'+k+' · '+(codes[k[0]].n+1)+' → '+(codes[k[1]].n+1)+' · '+e+' erros'+(n>=3?' · '+Math.round(t/n)+' ms':'')+'</button>'}).join('')).join('')+'</details>'}
+return '<button onclick="movementMap()">Mapa de movimentos →</button><p>'+(focus?'Sugestão de treino · '+focus.name.toLowerCase()+' — '+focus.ranked.slice(0,3).map(a=>a[0]).join(' · '):'Escreve pares de letras para descobrir que movimentos merecem mais treino.')+'</p><table><tr><th>Movimento</th><th>Pares</th><th>Precisão</th><th>Intervalo</th></tr>'+rows.map((a,i)=>'<tr><td><button onclick="drill('+i+')">'+a.name+'</button></td><td>'+(a.hits+a.errors)+'</td><td>'+a.accuracy+'</td><td>'+(a.n>=3?Math.round(a.avg)+' ms':'—')+'</td></tr>').join('')+'</table><small>Escolhe uma linha para treinar. Contam os pares de minúsculas consecutivas, incluindo ç. O intervalo médio usa apenas transições corretas sem correção nem pausa. As mãos são as indicadas pelo teclado.</small><details><summary>Ver pares e dedos</summary>'+rows.map(a=>'<h4>'+a.name+'</h4>'+a.ranked.slice(0,8).map(([k])=>{let [h,e,t,n]=transitions()[k];return '<button style="margin:2px;font-size:13px" onclick="drill('+groupOf(k)+',\''+k+'\')">'+k+' · '+(codes[k[0]].n+1)+' → '+(codes[k[1]].n+1)+' · '+e+' erros'+(n>=3?' · '+Math.round(t/n)+' ms':'')+'</button>'}).join('')).join('')+'</details>'}
 const review6='Revisão espaçada',day6=86400000;
 function plan6(){
 let plan=new Map();
@@ -1150,7 +1146,7 @@ return !q?'Sem revisão marcada.':q.due<=Date.now()?'Já podes rever.':'Próxima
 function reviewPanel(){
 let plan=plan6(),now=Date.now(),due=plan.filter(o=>o.due<=now);
 let list=due.length?due:plan;
-return '<h3>Revisão espaçada</h3><p>'+(list.length?(due.length?'Para rever hoje · '+due.length:'Podes antecipar o treino. '+reviewInfo(list[0].n))+' Experimenta uma variante curta da sala.':'Completa uma sala neste percurso para receberes uma variante no dia seguinte.')+'</p><div class="stagescore">'+list.slice(0,3).map(o=>'<button onclick="reviewRoom('+o.n+')">'+(o.n+1)+' · '+L[o.n][0]+'</button>').join('')+'</div>'}
+return '<h3>Revisão espaçada</h3><p>'+(list.length?(due.length?'Para rever hoje · '+due.length+'.':'Podes antecipar o treino. '+reviewInfo(list[0].n))+' Experimenta uma variante curta da sala.':'Completa uma sala neste percurso para receberes uma variante no dia seguinte.')+'</p><div class="stagescore">'+list.slice(0,3).map(o=>'<button onclick="reviewRoom('+o.n+')">'+(o.n+1)+' · '+L[o.n][0]+'</button>').join('')+'</div>'}
 function reviewRoom(n){begin(n,review6,transfer[n])}
 function context6(k){
  let n=nextLevel(),candidates=[];
@@ -1193,17 +1189,22 @@ if(i==5)n=+$('pick').value;
 begin(n,modes[i],s)}
 function training(){
 let w=weak().slice(0,6);
-openBox('Treino','<p>Pratica sem perseguição. Os resultados contam para as estatísticas. Para abrir portas, joga na mansão.</p><button class="primary" onclick="practice(0)">Revisão à medida</button><p>'+(w.length?'Reforça estas teclas e combinações — '+w.map(c=>escapeText(label(c))).join(' · '):'Ainda não há erros. Começa pelos indicadores.')+'</p>'+reviewPanel()+handPanel()+'<div class="grid">'+modes.slice(2,5).map((m,i)=>'<button onclick="practice('+(i+2)+')">'+m+'</button>').join('')+'</div><h3>Sala livre</h3><div class="row"><select id="pick" aria-label="Sala">'+L.map((l,i)=>'<option value="'+i+'" '+(i==level?'selected':'')+'>'+(i+1)+' · '+l[0]+'</option>').join('')+'</select><button onclick="practice(5)">Começar</button></div><p id="lesson"></p><button onclick="stats()">Escolher uma tecla</button>');
+openBox('Treino','<p>Pratica sem perseguição. Os resultados contam para as estatísticas. Para abrir portas, joga na mansão.</p><button class="primary" onclick="practice(0)">Revisão à medida</button><p>'+(w.length?'Reforça estas teclas e combinações — '+w.map(c=>escapeText(label(c))).join(' · '):'Ainda não há erros. Começa pelos indicadores.')+'</p>'+reviewPanel()+'<h3>Movimentos das mãos</h3>'+handPanel()+'<div class="grid">'+modes.slice(2,5).map((m,i)=>'<button onclick="practice('+(i+2)+')">'+m+'</button>').join('')+'</div><h3>Sala livre</h3><div class="row"><select id="pick" aria-label="Sala">'+L.map((l,i)=>'<option value="'+i+'" '+(i==level?'selected':'')+'>'+(i+1)+' · '+l[0]+'</option>').join('')+'</select><button onclick="practice(5)">Começar</button></div><p id="lesson"></p><button onclick="stats()">Escolher uma tecla</button>');
 let pick=$('pick');pick.onchange=()=>{let n=Number(pick.value);$('lesson').innerHTML=escapeText(L[n][1])+'<div class="stagescore">'+sections(n).map((o,i)=>'<button onclick="focus6('+n+','+i+')">'+(i+1)+' · '+o.name+'</button>').join('')+'</div>'};pick.onchange()}
 function stats(){
 let p=P(),rows=Object.entries(p.keys).sort((a,b)=>b[1][1]-a[1][1]),runs=p.runs;
 function table(list,old=false){return '<table><tr><th>Data</th><th>Sessão</th><th>Precisão</th><th>PPM</th><th>Tempo</th></tr>'+list.slice(-20).reverse().map(r=>'<tr><td>'+new Date(r.date).toLocaleDateString('pt-PT',{day:'2-digit',month:'2-digit'})+'</td><td>'+(escapeText(r.mode)||(old?'Nível ':'Sala ')+(r.level+1))+(!old&&r.course!==6?' · anterior':'')+(r.mode===review6?' · '+(r.level+1):'')+(r.caught?' · captura':r.hunt?' · fuga':'')+'</td><td>'+r.acc+'%</td><td>'+r.ppm+'</td><td>'+(old?'—':precise(r.ms))+'</td></tr>').join('')+'</table>'}
-openBox('Estatísticas · '+escapeText(nick(data.active)),'<p>'+runs.length+' sessões · '+p.stars.reduce((a,b)=>a+b,0)+' de 180 estrelas</p><button onclick="training()">Treinar pontos fracos</button>'+handPanel()+'<h3>Últimas sessões</h3>'+(runs.length?table(runs):'<p>Termina uma sala para veres o resultado.</p>')+
-(p.legacyStars.length?'<details><summary>Arquivo do Salto · '+p.legacyStars.filter(Boolean).length+' níveis · '+p.legacy.length+' voltas</summary>'+table(p.legacy,true)+'</details>':'')+
-'<h3>Por tecla e combinação</h3><small>Escolhe uma tecla para a treinar. Cada erro conta para o caráter pedido, incluindo tentativas interrompidas.</small><table><tr><th>Alvo</th><th>Acertos</th><th>Erros</th><th>Precisão</th></tr>'+rows.map(([k,[a,b]])=>'<tr><td><button style="padding:4px 8px" onclick="practice(6,String.fromCharCode('+k.charCodeAt(0)+'))">'+escapeText(combos[k]?combos[k].join(' → ')+' = '+k:label(k))+'</button></td><td>'+a+'</td><td>'+b+'</td><td>'+Math.floor(100*a/(a+b))+'%</td></tr>').join('')+'</table><p>PPM significa palavras por minuto. Cada cinco carateres equivalem a uma palavra.</p><button onclick="profiles()">Perfis e histórico</button>')}
+let last=runs.slice(-5),mean=last.length?Math.round(last.reduce((t,r)=>t+r.acc,0)/last.length)+'%':'—',top=runs.length?Math.max(...runs.map(r=>r.ppm)):'—',practise=weak().slice(0,3);
+let figure=(value,name)=>'<div class="figure"><b>'+value+'</b><small>'+name+'</small></div>';
+let part=(title,content)=>'<details><summary>'+title+'</summary>'+content+'</details>';
+openBox('Estatísticas · '+escapeText(nick(data.active)),'<div class="summary">'+figure(rooms()+' / 60','Salas abertas')+figure(p.stars.reduce((a,b)=>a+b,0)+' / 180','Estrelas')+figure(mean,'Precisão recente')+figure(top,'Melhor PPM')+'</div><p>'+(practise.length?'Para treinar a seguir: <b>'+practise.map(c=>escapeText(label(c))).join(' · ')+'</b>':runs.length?'Ainda não há erros registados.':'Termina uma sala para veres o resultado.')+'</p><button class="primary" onclick="training()">Treinar</button><p><small>A precisão recente é a média das últimas cinco sessões. PPM significa palavras por minuto. Cada cinco carateres equivalem a uma palavra.</small></p><h3>Mais pormenores</h3>'+
+part('Últimas sessões · '+runs.length+' no total',runs.length?table(runs):'<p>Termina uma sala para veres o resultado.</p>')+
+part('Por tecla e combinação','<p>Escolhe uma tecla para a treinar. Cada erro conta para o caráter pedido, incluindo tentativas interrompidas.</p>'+(rows.length?'<table><tr><th>Alvo</th><th>Acertos</th><th>Erros</th><th>Precisão</th></tr>'+rows.map(([k,[a,b]])=>'<tr><td><button onclick="practice(6,String.fromCharCode('+k.charCodeAt(0)+'))">'+escapeText(combos[k]?combos[k].join(' → ')+' = '+k:label(k))+'</button></td><td>'+a+'</td><td>'+b+'</td><td>'+Math.floor(100*a/(a+b))+'%</td></tr>').join('')+'</table>':''))+
+part('Movimentos das mãos',handPanel())+
+(p.legacyStars.length?part('Arquivo do Salto · '+p.legacyStars.filter(Boolean).length+' níveis · '+p.legacy.length+' voltas',table(p.legacy,true)):'')+'<button onclick="profiles()">Perfis e histórico</button>')}
 function profiles(){
 let p=P();
-openBox('Perfis locais','<p>Ao mudar de perfil, começas uma nova tentativa.</p><div class="grid">'+data.players.map((a,i)=>'<button class="'+(i==data.active?'sel':'')+'" onclick="choose('+i+')"><span>'+ (i+1)+' · '+escapeText(nick(i))+'<br><small>'+a.stars.filter(Boolean).length+'/60 salas'+(a.title>=0?' · '+badges[a.title][0]:'')+'</small></span></button>').join('')+'<button onclick="choose(data.players.length)">+ Novo perfil</button></div><label for="alias">Alcunha deste perfil</label><div class="row"><input id="alias" maxlength="18" placeholder="Até 18 carateres"><button onclick="renamePlayer()">Guardar alcunha</button></div><small>Inventa uma alcunha. Não uses o teu nome verdadeiro.</small><p id="notice" role="status"></p><div style="display:flex;align-items:center;gap:15px;margin-top:12px"><canvas id="portrait" width="72" height="74" style="border-radius:11px;width:108px;flex-shrink:0;background:#312740"></canvas><div><h3 style="margin:0">Lume · Arquivo da mansão</h3><small>Na bolsa vão as plantas da casa, um pau de giz e as relíquias que recuperaste. A vela ajuda a encontrar as passagens.</small></div></div><h3>Colete de Lume</h3><div class="grid">'+['Âmbar','Turquesa','Coral','Violeta','Azul','Marfim'].map((a,i)=>'<button class="'+(p.skin==i?'sel':'')+'" onclick="skin('+i+')"><span style="background:'+fabrics[i]+';border:1px solid #444;border-radius:4px;width:17px;height:17px"></span>'+a+(p.skin==i?' ✓':'')+'</button>').join('')+'</div><button onclick="trophies()">Escolher título</button><h3>Histórico</h3><p>Os dados ficam neste navegador e quem o usar pode vê-los. Incluem alcunhas, resultados, data e hora das sessões, erros por tecla e ritmo de escrita. O ficheiro exportado inclui todos os perfis. A importação acrescenta perfis. Também aceita o histórico do Salto e mantém os níveis antigos num arquivo separado.</p><div class="row"><button onclick="backup()">Exportar .json</button><button onclick="$(\'file\').click()">Importar .json</button>'+(storedKeys(unreadablePrefix).length?'<button onclick="downloadUnreadable()">Descarregar cópia ilegível</button>':'')+'</div><p id="result" role="status"></p><h3>Apagar dados</h3><div class="row"><button onclick="confirmDeleteProfile()">Apagar este perfil</button><button onclick="confirmDeleteAll()">Apagar tudo</button></div>');
+openBox('Perfis locais','<p>Ao mudar de perfil, começas uma nova tentativa.</p><div class="grid">'+data.players.map((a,i)=>'<button class="'+(i==data.active?'sel':'')+'" onclick="choose('+i+')"><span>'+ (i+1)+' · '+escapeText(nick(i))+'<br><small>'+a.stars.filter(Boolean).length+'/60 salas'+(a.title>=0?' · '+badges[a.title][0]:'')+'</small></span></button>').join('')+'<button onclick="choose(data.players.length)">+ Novo perfil</button></div><label for="alias">Alcunha deste perfil</label><div class="row"><input id="alias" maxlength="18" placeholder="Até 18 carateres"><button onclick="renamePlayer()">Guardar alcunha</button></div><small>Inventa uma alcunha. Não uses o teu nome verdadeiro.</small><p id="notice" role="status"></p><div style="display:flex;align-items:center;gap:15px;margin-top:12px"><canvas id="portrait" width="72" height="74" style="border-radius:11px;width:108px;flex-shrink:0;background:#312740"></canvas><div><h3 style="margin:0">Lume · Arquivo da mansão</h3><small>Na bolsa vão as plantas da casa, um pau de giz e as relíquias que recuperaste. A vela ajuda a encontrar as passagens.</small></div></div><h3>Colete de Lume</h3><div class="grid">'+['Âmbar','Turquesa','Coral','Violeta','Azul','Marfim'].map((a,i)=>'<button class="swatch '+(p.skin==i?'sel':'')+'" onclick="skin('+i+')"><span style="background:'+fabrics[i]+'"></span>'+a+(p.skin==i?' ✓':'')+'</button>').join('')+'</div><button onclick="trophies()">Escolher título</button><h3>Histórico</h3><p>Os dados ficam neste navegador e quem o usar pode vê-los. Incluem alcunhas, resultados, data e hora das sessões, erros por tecla e ritmo de escrita. O ficheiro exportado inclui todos os perfis. A importação acrescenta perfis. Também aceita o histórico do Salto e mantém os níveis antigos num arquivo separado.</p><div class="row"><button onclick="backup()">Exportar .json</button><button onclick="$(\'file\').click()">Importar .json</button>'+(storedKeys(unreadablePrefix).length?'<button onclick="downloadUnreadable()">Descarregar cópia ilegível</button>':'')+'</div><p id="result" role="status"></p><h3>Apagar dados</h3><div class="row"><button onclick="confirmDeleteProfile()">Apagar este perfil</button><button onclick="confirmDeleteAll()">Apagar tudo</button></div>');
 hero($('portrait').getContext('2d'),35,68,1);$('alias').value=p.name;$('alias').onkeydown=e=>{if(e.key=='Enter')renamePlayer()}}
 function choose(i){let adding=i==data.players.length;if(adding)data.players.push(fresh());data.active=i;save();begin();if(adding){profiles();$('alias').focus()}}
 function renamePlayer(){P().name=$('alias').value.trim();save();meters();profiles();$('notice').textContent='Alcunha guardada.'}
@@ -1222,7 +1223,7 @@ function confirmDeleteAll(){
 openBox('Apagar tudo?','<p>Vais apagar os <b>'+data.players.length+'</b> perfis e todos os dados do jogo neste navegador. Não é possível desfazer.</p><p>Os ficheiros .json já exportados não são apagados.</p><div class="row"><button class="primary" onclick="profiles()">Cancelar</button><button onclick="backup()">Exportar .json</button><button onclick="deleteAll()">Apagar tudo</button></div>')}
 function deleteAll(){
 let ok=true;try{Object.keys(localStorage).filter(k=>k.startsWith(storagePrefix)).forEach(k=>localStorage.removeItem(k))}catch{ok=false}
-if(ok){data=emptyData();loadWarning='';saveBlocked=false;$('warning').textContent='';keyboard();audioButton();begin()}
+if(ok){data=emptyData();loadWarning='';saveBlocked=false;$('warning').textContent='';applyTheme();keyboard();audioButton();begin()}
 profiles();$('notice').textContent=ok?'Todos os dados do jogo foram apagados deste navegador.':'Não foi possível apagar os dados.'}
 function valid(d){
 let num=n=>Number.isSafeInteger(n)&&n>=0,flag=n=>typeof n=='boolean',old=d.version==1;
@@ -1246,7 +1247,9 @@ if(p.light!==undefined)check(p.light===-1||p.prizes?.includes(p.light));
 if(p.album!==undefined)check(p.album&&indices(p.album.seen,9)&&indices(p.album.items,10)&&flag(p.album.red));
 for(let r of p.runs)if(r.foes!==undefined)check(indices(r.foes,9));
 check(starsOK(p.legacyStars));p.legacy.forEach(r=>history(r,true));return p});
-return {version:3,players,active:d.active,sound:d.sound,mac:d.mac}}
+let volume=d.volume??1,theme=d.theme??'noite';
+check(Number.isFinite(volume)&&volume>=0&&volume<=1&&themes.includes(theme));
+return {version:3,players,active:d.active,sound:d.sound,volume,theme,mac:d.mac}}
 $('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;e.target.value='';
 try{let d=valid(JSON.parse(await f.text()));data.players=data.players.concat(d.players);let ok=save();profiles();$('result').textContent=ok?'Perfis adicionados: '+d.players.length:'Os perfis foram lidos, mas não ficaram guardados neste navegador.';$('result').scrollIntoView()}
 catch{profiles();$('result').textContent='Ficheiro inválido. Escolhe uma cópia do histórico.';$('result').scrollIntoView()}};
@@ -1290,7 +1293,7 @@ catch{if(saved)keepUnreadable(saved);else $('warning').textContent='Não foi pos
 // Outro separador gravou. Adota esses dados para não os substituir na próxima gravação.
 window.addEventListener('storage',e=>{
 if(e.key!==storage&&e.key!==null)return;
-try{data=e.newValue?valid(JSON.parse(e.newValue)):emptyData();keyboard();audioButton();begin()}
+try{data=e.newValue?valid(JSON.parse(e.newValue)):emptyData();applyTheme();keyboard();audioButton();begin()}
 catch{if(e.newValue)keepUnreadable(e.newValue)}});
-keyboard();audioButton();begin();fit();if(!$('warning').textContent)save();frame=requestAnimationFrame(paint);
+applyTheme();keyboard();audioButton();begin();fit();if(!$('warning').textContent)save();frame=requestAnimationFrame(paint);
 </script></html>
