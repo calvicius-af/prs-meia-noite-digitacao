@@ -45,6 +45,12 @@ Se publicares o jogo no GitHub Pages, outras páginas da mesma conta partilham o
 
 Ao usar uma versão publicada, o navegador comunica com o alojamento para descarregar os ficheiros. O GitHub pode registar informação técnica dessas visitas segundo as suas próprias políticas. O funcionamento e a conservação dos dados locais dependem também das configurações do navegador e do dispositivo.
 
+## Quando uma sala não abre
+
+As etapas com pelo menos 90% de precisão ficam guardadas e basta repetir as que faltam. Uma sala aberta desta forma dá uma estrela. Para duas ou três, é preciso fazer a sala completa de seguida.
+
+Cada etapa também pode ser treinada em rondas curtas e variadas, em três durações. O treino não abre portas.
+
 ## Acessibilidade e cuidados
 
 As mãos e as teclas têm números além de cores. O modo Exploração permite praticar sem perseguição. Em **Som e aspeto**, podes ajustar o volume, desligar o som e escolher entre a moldura escura e a clara. O texto a escrever aparece sempre sobre fundo claro.

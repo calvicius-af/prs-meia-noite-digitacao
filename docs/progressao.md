@@ -18,7 +18,7 @@ A sala 22 da versão 5 pedia «çp livro piso noite verde porta vento aq rede ca
 
 Para reproduzir as três últimas linhas, separar sequências de letras portuguesas, converter para minúsculas e manter os acentos. Os algarismos ficam de fora. «Fita» e «fitas» contam como palavras diferentes. Contar blocos sem vogal ajuda a detetar exercícios como «fr» numa frase e deixa passar combinações como «aq». É um indicador parcial. As quatro exceções à repetição de palavras longas trabalham horas, datas ou desigualdades. As contagens descrevem o material. Para medir a aprendizagem é preciso observar quem joga.
 
-O volume total aumentou cerca de 51%. Esta é a principal contrapartida da repetição. Quem se cansar pode escolher uma das três etapas em **Treino → Sala livre**. Na campanha, cada sala continua a ser uma tentativa única. O relógio continua a contar na passagem entre etapas.
+O volume total aumentou cerca de 51%. Esta é a principal contrapartida da repetição. Quem se cansar pode treinar uma das três etapas em **Treino → Sala livre**. Na campanha, se a porta não abrir, as etapas com pelo menos 90% ficam guardadas e repete-se só o que falta. O relógio continua a contar na passagem entre etapas.
 
 ## 2. Como li os cinco materiais
 
@@ -66,7 +66,9 @@ A sala 43 introduz quatro algarismos com os indicadores. Seguem-se os médios, o
 ## 4. Como usar a adaptação
 
 1. **Durante a sala**, um erro mantém a posição. O espaço visível no fim de cada uma das duas primeiras etapas abre a próxima. Apenas a etapa atual fica no ecrã. O erro no espaço pertence à etapa que termina.
-2. **No resultado**, cada etapa concluída tem a sua precisão. Escolher o botão correspondente inicia o treino dessa parte sem perseguição. A passagem na campanha depende do total da sala. Um total elevado pode esconder um segmento fraco, motivo para consultar as três parcelas.
+2. **No resultado**, cada etapa concluída tem a sua precisão. Se a sala não abrir, o jogo guarda as etapas com pelo menos 90% e propõe repetir as restantes, sem perseguição. Quando as três estiverem superadas, a porta abre com uma estrela. Duas e três estrelas exigem a sala completa de seguida. O eco, os recordes e as médias também usam apenas salas completas. Numa sala aberta de seguida, um total elevado pode esconder um segmento fraco, motivo para consultar as três parcelas.
+
+   **Treinar uma etapa** abre uma série de rondas curtas: repetir, alternar, misturar e aplicar em palavras diferentes das da sala. A série curta tem 4 rondas, a média 8 e a longa 12. O alvo é a tecla nova da sala, o gesto que lhe dá nome ou, na falta destes, o par de letras mais frequente. As palavras mudam a cada treino e usam só teclas já apresentadas. As durações são uma decisão de desenho, por validar com crianças.
 3. **Em Treino**, a revisão à medida prioriza o caráter com maior proporção de erros, suavizada por duas tentativas no denominador. A estatística por tecla permite escolher outro. O mapa de movimentos também considera a demora relativa dos pares com pelo menos três intervalos úteis. Os tempos imediatamente após erros e fora de 45 a 4 500 ms são excluídos. O sinal de lentidão é apenas uma pista, pois ler e hesitar também leva tempo.
 4. **Na revisão espaçada**, a primeira conclusão com pelo menos 90% marca uma variante para 24 horas depois. Um sucesso no prazo ou mais tarde dá intervalos de 3, 7 e 14 dias, mantendo depois 14. Uma revisão abaixo de 90% volta a um dia. Acertar antes da data não faz saltar um intervalo. O painel mostra até três opções, começando pelas mais antigas entre as devidas. Não há penalização por faltar. Existe uma variante fixa por sala, pelo que só a primeira exposição se aproxima de uma prova com material novo.
 5. **Quando o treino parecer fácil**, repetir a mesma sala contra o eco. Comparar primeiro a precisão e só depois o tempo. O eco representa a última passagem completa. O recorde usa passagens aprovadas do percurso atual.
