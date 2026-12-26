@@ -35,9 +35,9 @@ ok(/Repetir a etapa · Toques/.test(await foco())&&/Já superaste Sequência/.te
 await p.keyboard.press('Enter');await escrever(a1);
 ok(/Repetir a etapa · Ritmo/.test(await foco()),'depois propõe a seguinte');
 await p.evaluate(()=>{P().chase=true;begin(1);pos=20;finish(true)});
-ok(await titulo()==='Fim da perseguição'&&!/Repetir a etapa/.test(await texto()),'a captura mantém as regras');
+ok(await titulo()==='Fim da perseguição'&&!/Repetir a etapa/.test(await texto())&&JSON.stringify((await exportar()).players[0].steps[1])==='[100,0,100]','a captura mantém as regras');
 ok(/adicionados: 1/.test(await importar(saved)),'importa o histórico com etapas');
 await p.evaluate(()=>choose(1));ok(/Já superaste Toques e Ritmo/.test(await texto()),'o histórico importado conserva as etapas');
 let old=structuredClone(saved);delete old.players[0].steps;ok(/adicionados: 1/.test(await importar(old)),'aceita um perfil anterior');
-for(let bad of [{0:[101,0,0]},{60:[95,0,0]},{0:[95]},{0:'x'},[]]){let c=structuredClone(saved);c.players[0].steps=bad;ok(/inválido/.test(await importar(c)),'recusa etapas inválidas '+JSON.stringify(bad))}
+for(let bad of [{0:[101,0,0]},{60:[95,0,0]},{0:[95]},{0:[95,95,95]},{0:[0,0,80]},{0:'x'},[]]){let c=structuredClone(saved);c.players[0].steps=bad;ok(/inválido/.test(await importar(c)),'recusa etapas inválidas '+JSON.stringify(bad))}
 await fechar()})().catch(e=>{console.log('PAROU',e.message);process.exit(1)});
