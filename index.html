@@ -105,7 +105,7 @@ dialog button:disabled{cursor:default;background:none;border-style:dashed;color:
 dialog input,dialog select{font:inherit;padding:9px;border-radius:8px;max-width:100%}dialog label{display:block;margin:14px 0 6px}dialog input[type=range]{width:min(320px,100%);padding:0;accent-color:var(--accent)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:16px 0}.grid:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
 .grid button{justify-content:space-between;text-align:left;font-size:14px;min-height:46px;overflow-wrap:anywhere}.grid .swatch{justify-content:flex-start;gap:12px}.swatch span{width:17px;height:17px;border:1px solid #444;border-radius:4px}
-.stagescore{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}.stagescore button{font-size:14px;padding:7px 10px}
+.stagescore{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}.stagescore span{border:1.5px solid var(--edge);border-radius:9px;padding:6px 10px;font-size:14px}.stagescore .done{background:var(--tint);color:var(--accent);font-weight:650}.stagescore button{font-size:14px;padding:7px 10px}
 details{border:1.5px solid var(--edge);border-radius:10px;margin:8px 0;padding:2px 12px}summary{cursor:pointer;font-weight:650;padding:9px 0}details[open]{padding-bottom:12px}
 .results{font-size:16px}.results b{display:block;font-size:22px;color:var(--accent)}.results small{display:block}
 table{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:10px}td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--edge)}td button{padding:4px 8px}
@@ -907,7 +907,7 @@ if(P().light>=0){box(ctx,tint,cx-1,cy-3,3,5);box(ctx,'#fff9ee',cx,cy-1,1,3)}
 frame=requestAnimationFrame(paint)}
 // Descreve necessidades de leitura e atenção. Nunca pede nem guarda um diagnóstico.
 const calmDefaults=()=>({size:0,space:0,font:'',word:false,plain:false,tips:false,calm:false}),fonts={'':'Do jogo',atkinson:'Atkinson Hyperlegible',lexend:'Lexend',opendyslexic:'OpenDyslexic'};
-const fresh=()=>({comfort:calmDefaults(),stars:L.map(()=>0),name:'',skin:0,keys:{},runs:[],echo:{},chase:false,title:-1,legacy:[],legacyStars:[]}),storage='meianoite.pt.6';
+const fresh=()=>({comfort:calmDefaults(),steps:{},stars:L.map(()=>0),name:'',skin:0,keys:{},runs:[],echo:{},chase:false,title:-1,legacy:[],legacyStars:[]}),storage='meianoite.pt.6';
 // Todas as chaves do jogo começam por storagePrefix, para que "Apagar tudo" não deixe cópias.
 const storagePrefix='meianoite.',olderStorage=['meianoite.pt.5','meianoite.pt.4','meianoite.pt.3','meianoite.pt.2'],unreadablePrefix='meianoite.ilegivel.';
 const emptyData=()=>({version:3,players:[fresh()],active:0,sound:true,volume:1,theme:'noite',mac:/Mac/.test(navigator.platform)});
@@ -1087,14 +1087,170 @@ function parts6(){
 return sections6.filter(o=>pos>=o.b).map(({a,b})=>Math.floor(100*(b-a)/(b-a+errors6.filter(v=>v>=a&&v<b).length)))}
 function result6(){
 if(mode===review6)return '<p>Revisão da sala '+(level+1)+' · '+reviewInfo(level)+'</p>';
-if(mode==='Etapa livre'&&level<=nextLevel())return '<button onclick="begin(level)">Voltar à sala</button>';if(!sections6.length)return '';
+if(!sections6.length)return '';
 let scores=parts6();
 return '<div class="stagescore">'+sections6.map(({name},i)=>'<button onclick="focus6('+level+','+i+')" title="Treinar esta etapa sem perseguição">'+name+' · '+(scores[i]===undefined?'Treinar':scores[i]+'%')+'</button>').join('')+'</div><small>Escolhe uma etapa para a treinar à parte.</small>'}
-function focus6(n,i){begin(n,'Etapa livre',units[n][i+1])}
+// Etapas já superadas de uma sala por abrir: a melhor precisão de cada uma, ou 0 se ainda faltar.
+const repair6='Etapa em falta';
+let fix=0;
+const together=list=>list.length>1?list.slice(0,-1).join(', ')+' e '+list.at(-1):list[0];
+function stepsOf(n){return P().steps[n]||[0,0,0]}
+function keepSteps(scores){
+let best=stepsOf(level).map((v,i)=>scores[i]>=90?Math.max(v,scores[i]):v);
+if(best.every(Boolean)){delete P().steps[level];P().stars[level]=1;return true}
+if(best.some(Boolean))P().steps[level]=best;
+return false}
+function stepsPanel(n,scores=[]){
+let kept=stepsOf(n),names=phaseNames(n),done=names.filter((_,i)=>kept[i]),next=kept.indexOf(0);
+return {next,name:names[next],html:'<p>'+(done.length?'Já superaste '+together(done)+'. ':'')+'Repete só o que falta. A porta abre quando as três etapas tiverem 90% de precisão.</p><div class="stagescore">'+names.map((name,i)=>'<span class="'+(kept[i]?'done':'')+'">'+(kept[i]?'✓ '+name+' · '+kept[i]+'%':name+' · '+(scores[i]===undefined?'por superar':scores[i]+'%'))+'</span>').join('')+'</div>',
+button:'<button class="primary" onclick="repair('+n+','+next+')">Repetir a etapa · '+names[next]+'</button>'}}
+function repair(n,i){fix=i;begin(n,repair6,units[n][i+1])}
+// Entra numa sala. Se já houver etapas superadas, pergunta por onde continuar.
+function enter(n=nextLevel()){
+begin(n);
+if(modal.open||!P().steps[n])return;
+let panel=stepsPanel(n);
+openBox(L[n][0],panel.html+'<div class="row">'+panel.button+'<button onclick="resume()">Fazer a sala completa</button></div>');$('body').querySelector('.primary').focus()}
+// Vocabulário dos treinos. Cada sala só usa as palavras cujas teclas já foram apresentadas.
+const words5=`sal sala asa asas ala alas fala falas fada fadas salada saladas falsa falsas
+selo dedo dedos lado lados solo solos sola solas fole foles loja lojas lodo seda sede dado dados fado fados ele eles ela elas esse essa soja laje lajes desde saldo saldos soldado soldados fofo fofa
+lua luas dia dias ideia ideias aldeia aldeias seis dois duas sul fila filas saia saias feio feia seu sua ideal desfile desfiles desafio desafios duelo lousa lousas fio fios fuso
+gelo gelos gola golas golo golos galo galos alho alhos olho olhos folha folhas filho filha filhos ilha ilhas agulha agulhas hoje gelado gelados fogo jogo jogos lago lagos figo figos fuga fugas gaiola gaiolas jogada galho galhos julho alga algas guia guias
+rio rios rosa rosas riso risos roda rodas rolha rolhas rede redes rei reis regra regras grilo grilos degrau degraus farol raio raios ferro serra serras guarda jarra jarras flor flores frio areia hora horas girafa girafas fogueira garrafa garrafas orelha orelhas ouro dourado segredo segredos lareira
+gato gatos rato ratos prato teto luta tosse leite leitura estrela estrelas estrada festa festas gaita tarde noite tarte terra teatro sete oito leitor letra letras gota gotas tigre
+mel mesa mesas mala malas mar mares mil menina menino amigo amiga amigos manta mantas monte montes nome nomes nada neve nuvem nuvens navio navios nariz janela janelas jardim sino sinos sono sonho sonhos lume lama rama remo remos fome forma maria
+cama camas cara caras copo copos corda cordas cor cores carta cartas canela canto escola escolas escada escadas cinco circo cerca doce doces faca foca coelho coelhos caracol macaco barco barcos banco bancos boca cobra cobras
+vela velas vento ventos vidro vila uva uvas nove novo nova verde vaca vacas vale viola bola bolas bolo bolos bola boneca bota botas burro abelha abelhas cabra cabelo livro livros
+pato patos pera peras pena penas ponte pontes porta portas porto pomba sapo sapos sopa sopas lupa mapa mapas capa capas tapete espelho espada pedra pedras pipa pinhal palha palhaço
+lenço lenços braço braços maçã caça peça peças força poço poços praça praças açude cabeça cabeças moço dança danças abraço abraços terraço pescoço
+quente queijo queijos quilo quilos quinta quintas quatro quase quadro quadros aqui leque leques máquina raquete raquetes parque parques bosque bosques esquilo esquilos pequeno pequena esquina
+azul azeite azeitona zebra zebras zero dez doze treze cinza cozinha buzina natureza vez vezes fazer raiz feliz juiz nariz rapaz beleza tristeza zumbido
+xadrez xarope peixe peixes roxo roxa baixo baixa caixote caixotes lixo luxo bruxa bruxas texto textos ameixa ameixas enxada mexer puxar próximo faixa faixas deixa peixaria
+kiwis web show shows windsurf waffle waffles yoga kayak
+milho milhos toalha toalhas telhado telhados velho velha molho molhos espelhos coelhos ovelha ovelhas abelhas brilho trabalho palhas joelho joelhos bilhete bilhetes colher colheres mulher melhor
+vinho linha linhas sonho sonhos galinha galinhas farinha rainha rainhas dinheiro banho cozinha vizinho vizinha castanha castanhas montanha montanhas aranha aranhas unha unhas lenha senha pinheiro pinheiros moinho moinhos desenho desenhos cegonha
+chuva chuvas chá chapéu chapéus bicho bichos cheiro cheio cheia chinelo chinelos chocolate machado cachorro colcha mochila mochilas lanche lanches bolacha bolachas ficha fichas
+poeira poema poemas poente apoio ponto pois depois compota põe boi bois foi oito noite dois coisa coisas poisar anoitecer lápis raposa raposas isto isso disco discos lista listas pista pistas visita visitas artista
+carro carros cigarra cigarras serrote barro barros burros corrida correr terreno terra guitarra guitarras cachorros torrada torradas arroz passeio pássaro pássaros massa massas osso ossos pessoa pessoas assado passado bússola vassoura vassouras travesseiro
+guloseima agudo segundo segundos seguinte fogueiras figueira guizo guizos foguete foguetes sangue formigueiro escudo escudos escola escolas esconder escova escovas pescador pescada descida descer nascer crescer piscina
+café cafés boné bonés até bebé bebés ténis régua réguas época épocas série séries médico pés maré marés chaminé chaminés jacaré jacarés colégio céu véu
+água águas árvore árvores sofá sofás já lá cá máscara máscaras fábrica página páginas sábado chás cálice mágico mágica tábua tábuas
+difícil fácil física lírio lírios índio polícia açúcar música raízes país países caído saí aí baía ruído ruínas família famílias
+óculos ópera avó avós pó nó nós sótão história histórias farol relógio relógios fósforo fósforos dominó dominós cócegas móvel óleo sólido
+número números único única túnel baús público músculo músculos músicas último público úteis açúcares
+pão irmã irmãs manhã manhãs maçãs lã lãs rã rãs romã romãs cão gavião balão balões avião aviões verão coração corações leão leões botão botões limão limões melão melões trovão trovões feijão feijões camião camiões anões dragões dragão
+canção canções lição lições estação estações atenção invenção invenções coleção coleções construção construções condições emoção emoções lições porções poções poção
+mês você inglês português francês pêssego pêssegos ciência ciências êxito pequinês holandês japonês
+robô robôs judô avôs pôr pôs fôlego estômago estômagos pôde compôs
+lâmpada lâmpadas pânico pântano pântanos âncora âncoras tâmara tâmaras lâmina lâminas relâmpago relâmpagos distância
+às àquela àquele àquelas àqueles àquilo
+Sofia Sara Simão Sintra Santarém Setúbal Sines Silves Lisboa Leiria Luís Lia Laura Lagos Leonor Loures Irene Ivo Ilda Isabel Itália Irlanda Isaura Olga Olívia Ovar Oeiras Oriente Olinda Ana Alice Aveiro Alentejo Almada Amélia Açores Queluz Quim Quarteira Quintino Ulisses Úrsula Daniel Diana Diogo Douro Dora Duarte Helena Hugo Holanda Horta Henrique Carlos Coimbra Clara Catarina Cascais Porto Pedro Paula Portugal Portimão Vasco Viseu Vera Vítor Valongo Nuno Nazaré Natal Norte Noémia Faro Filipe Francisca Fátima Funchal
+guarda-chuva guarda-sol couve-flor arco-íris segunda-feira terça-feira quinta-feira sexta-feira beija-flor porta-chaves saca-rolhas vê-se ouve-se lê-se senta-se vira-se`.split(/\s+/);
+const phrases5=['o gato dorme','a lua brilha','o rio corre','a neve cai','o sino toca','o vento passa','a vela arde','o barco parte','pão com mel','sopa de peixe','um dia de sol','a festa da aldeia',
+'O gato dorme.','O sino toca.','O rio corre.','O mar brilha.','O livro caiu.','O burro come.','O barco parte.','Olga sorri.',
+'Ana, vem comigo.','Sim, a sopa arde.','sal, alho e louro','um, dois, três','verde, azul e roxo','pato, galo e coelho','Agora, o sino toca.','Luís, olha a lua.',
+'Quem vem?','Quem fala?','Quem ri?','Que dia é hoje?','Queres sopa?','Quem canta?','Quantos são?','Qual é o teu nome?',
+'Olá!','Silêncio!','Que bom!','Que frio!','Está quase!','Que lindo!','Socorro!','Luz!',
+'Lista: sal e mel.','Lembra-te: respira.','Segredo: o mapa arde.','Lume diz: olá!','Inês diz: silêncio!','Objeto: um sino.','Ideia: seguir o rio.',
+'(segredo)','um gato (preto)','o lago (gelado)','três bolos (de mel)','a sopa (quente)','o rei (velho)','(silêncio)',
+'pão; leite; mel','sol; lua; estrelas','rio; lago; mar','um gato; dois patos','sal; alho; louro','verde; azul; roxo',
+'À noite, lê.','À mesa!','À janela, Inês canta.','À volta do lago.','À tarde, chove.','À espera.'];
+const nouns5='livros gatos patos bolos sinos barcos dedos dias peixes botões balões degraus quadros selos'.split(' ');
+// Gestos que dão nome à sala. Nas restantes, o alvo é a tecla nova ou o par de letras mais frequente.
+const aims5={18:['lh'],19:['nh'],20:['ch','qu'],21:['po','oi','is'],22:['rr','ss'],23:['gu','sc'],30:['çã','çõ'],48:['\n'],53:['\n'],55:['ú']};
+const kinds5=[['Repetir','Repete o mesmo gesto até o conheceres.'],['Alternar','Muda entre este gesto e outro que já conheces.'],['Misturar','A ordem muda. Lê antes de escrever.'],['Aplicar','O mesmo gesto, em sítios novos.']];
+const sizes5=[['Curto',1],['Médio',2],['Longo',3]];
+const count5=(text,aim)=>text.split(aim).length-1;
+const bare5=w=>w.replace(/^[(]+|[.,:;!?)]+$/g,'');
+const pick5=list=>list[Math.floor(Math.random()*list.length)];
+const wordy5=aim=>/[\p{L}\d/-]/u.test(aim);
+const known5=n=>new Set(units.slice(0,n+1).flatMap(u=>u.slice(1)).join(' '));
+// Horas, datas, quantidades e comparações com os algarismos já conhecidos.
+function numbers5(known){
+let d=[...'0123456789'].filter(c=>known.has(c)),two=d.flatMap(a=>d.map(b=>a+b)),list=[];
+for(let v of two){
+if(+v>9)list.push(v+' '+pick5(nouns5));
+if(known.has(':'))list.push(...shuffled(two).slice(0,3).filter(m=>+v<24&&+m<60).map(m=>v+':'+m));
+if(known.has('/'))list.push(...shuffled(two).slice(0,3).filter(m=>+v>0&&+v<30&&+m>0&&+m<13).map(m=>v+'/'+m))}
+for(let a of d)for(let b of d)if(a<b){if(known.has('<'))list.push(a+' < '+b);if(known.has('>'))list.push(b+' > '+a)}
+return list}
+// Nas três primeiras salas ainda não há palavras: usa sequências das teclas conhecidas.
+function bank5(n){
+let known=known5(n);
+if(n<3){let c=[...known].filter(isLetter),two=c.flatMap(a=>c.map(b=>a+b));return [...two,...two.flatMap(a=>c.map(b=>a+b)),...two.flatMap(a=>two.map(b=>a+b))]}
+return [...new Set([...words5,...phrases5,...numbers5(known)])].filter(w=>[...w].every(c=>known.has(c)))}
+function fresh5(n,aim,bank){
+let room=units[n].slice(1).join(' '),used=new Set(room.split(/\s+/).map(w=>bare5(w).toLowerCase()));
+if(n<3)return bank.filter(w=>w.length>2&&w.includes(aim)&&!used.has(w)&&!/(.)\1\1/.test(w)&&new Set(w).size>1);
+return bank.filter(w=>aim==='\n'?/\p{L}.* |\d \p{L}/u.test(w)&&!room.includes(w):w.includes(aim)&&!room.includes(w)&&!w.split(' ').some(v=>v.includes(aim)&&/[\p{L}\d]/u.test(v)&&used.has(bare5(v).toLowerCase())))}
+function aimOf(n,i,bank){
+let text=units[n][i+1],most=list=>list.filter(a=>text.includes(a)).sort((a,b)=>count5(text,b)-count5(text,a)||/\p{Lu}/u.test(a)-/\p{Lu}/u.test(b))[0];
+let before=n?known5(n-1):new Set(' '),pairs=[...new Set(text.match(/(?=([a-zà-ü]{2}))/g)&&[...text.matchAll(/(?=([a-zà-ü]{2}))/g)].map(m=>m[1]))];
+return most(aims5[n]||[])||most([...new Set(text)].filter(c=>!before.has(c)))||most(pairs.filter(a=>fresh5(n,a,bank).length>3))||most([...':/<>'])||most([...new Set(text)].filter(isLetter))}
+// Exemplos da própria etapa que contêm o alvo.
+function own5(n,i,aim){
+let text=units[n][i+1],w=text.split(' '),half=w.slice(0,w.length/2).join(' ');
+if(aim==='\n')return text.split('\n').map(t=>t.slice(0,28).replace(/ \S*$/,''));
+if('<>'.includes(aim))return text.match(/\d [<>] \d/g).filter(t=>t.includes(aim));
+if(wordy5(aim))return [...new Set(w.filter(v=>v.includes(aim)).map(bare5))];
+return (half+' '+half===text?[half]:text.match(/[^.?!]+[.?!]/g)||[]).map(t=>t.trim()).filter(t=>t.includes(aim)&&t.length<25)}
+function round5(kind,quota,aim,own,fresh,others){
+let glue=aim==='\n'?'\n':' ',list=[],text='',source=[],k=0;
+let next=()=>{
+if(kind===3){if(!source.length){source=shuffled(fresh);if(source[0]===list.at(-1))source.push(source.shift())}return source.shift()}
+if(kind===2){let mix=[...own,...fresh].filter(w=>w!==list.at(-1)&&w!==list.at(-2));return pick5(mix)}
+if(kind===1)return k%2?pick5(others.filter(w=>w!==list.at(-2))):source[0]??=pick5([...own,...fresh.slice(0,6)]);
+if(k%3===0){let mix=[...own,...own,...fresh].filter(w=>w!==list.at(-1));source=[pick5(mix)]}
+return source[0]};
+// Uma ronda acaba quando o alvo já apareceu as vezes pedidas e o padrão se percebe.
+while(count5(text,aim)<quota||list.length<(kind===0?3:4)&&text.length<34||kind===0&&k%3||list.length<2){
+if(k>60)break;
+list.push(next());k++;
+text=list.reduce((t,w,j)=>t+(j?aim==='\n'&&kind===1&&j%2?' ':glue:'')+w,'')}
+return text}
+let last5={};
+function plan5(n,i,size){
+let bank=bank5(n),aim=aimOf(n,i,bank),own=own5(n,i,aim),cycles=sizes5[size][1];
+let quota=Math.max(aim==='\n'?1:2,Math.ceil(3*count5(units[n][i+1],aim)/8));
+let short=list=>{let few=list.filter(w=>w.length<11);return few.length>3?few:list};
+let fresh=fresh5(n,aim,bank);if(aim.length===1&&isLetter(aim)||aim.length>1)fresh=short(fresh);
+let others=short(bank.filter(w=>w.length>1&&!w.includes(aim)&&!w.includes(' ')));
+if(n>2)others=others.filter(w=>/^\p{Ll}+$/u.test(w));
+if(!wordy5(aim))others=phrases5.filter(w=>/^[\p{Ll} ]+$/u.test(w)&&w.length<15&&!w.includes(aim));
+if(others.length<2)others=shuffled(fresh).slice(0,4);
+let rounds,sign,again=0;
+do{
+rounds=[];
+for(let c=0;c<cycles;c++)for(let kind=0;kind<4;kind++){
+let text,tries=0;do text=round5(kind,quota,aim,own,shuffled(fresh),others);while(rounds.some(r=>r.text===text)&&tries++<20);
+rounds.push({kind,text})}
+sign=rounds.map(r=>r.text).join('|')}while(sign===last5[n+'.'+i]&&++again<20);
+last5[n+'.'+i]=sign;
+return {aim,rounds}}
+// O treino em curso. As rondas concluídas somam-se num só resultado do histórico.
+let series=null;
+function focus6(n,i){
+let name=phaseNames(n)[i];
+openBox('Treino · '+name,'<p>'+(n+1)+' · '+L[n][0]+'. O treino tem rondas curtas: repetir, alternar, misturar e aplicar. Podes parar entre rondas e o que fizeste fica guardado.</p><h3>Quanto queres treinar?</h3><div class="grid">'+sizes5.map(([size,cycles],k)=>'<button '+(k===0?'class="primary" ':'')+'onclick="startSeries('+n+','+i+','+k+')">'+size+' · '+4*cycles+' rondas</button>').join('')+'</div><div class="row"><button onclick="training()">Voltar ao treino</button></div>');
+$('body').querySelector('.primary').focus()}
+function startSeries(n,i,size){series={n,i,size,at:0,scores:[],run:null,...plan5(n,i,size)};nextRound()}
+function nextRound(){begin(series.n,'Etapa livre',series.rounds[series.at].text)}
+function roundDone(a){
+let {n,i,size,at,rounds,scores}=series,plain=P().comfort.plain,now={acc:a,ppm:speed(),chars:pos,miss,ms:Math.round(elapsed)};
+scores.push(now);
+let sum=k=>scores.reduce((t,r)=>t+r[k],0),run={level:n,mode,course:6,date:Date.now(),parts:[],acc:Math.floor(100*sum('chars')/(sum('chars')+sum('miss'))),ppm:Math.round((sum('chars')-scores.length)*12000/Math.max(500,sum('ms'))),best:Math.max(best,series.run?.best||0),miss:sum('miss'),ms:sum('ms'),hunt:false,caught:false,beat:false,foes:[]};
+if(series.run)Object.assign(series.run,run);else P().runs.push(series.run=run);
+let first=scores[0],gain=a-first.acc,text=!at?'Este é o teu ponto de partida.':gain>0?'Mais '+gain+(gain===1?' ponto':' pontos')+' de precisão do que na primeira ronda.':a>=90&&!plain&&now.ppm>first.ppm?'Ritmo mais rápido do que na primeira ronda: de '+first.ppm+' para '+now.ppm+' PPM.':a>=90?'Mantiveste a precisão.':'Esta forma é mais exigente. Experimenta escrever mais devagar.';
+save();meters();fx(0,.7);series.at++;
+let end=series.at===rounds.length,name=k=>kinds5[rounds[k].kind][0];
+if(!end){
+openBox('Ronda '+(at+1)+' de '+rounds.length+' concluída','<div class="row"><b>'+a+'% de precisão</b>'+(plain?'':'<b>'+now.ppm+' PPM</b>')+'</div><p>'+text+'</p><p>A seguir: <b>'+name(at+1)+'</b>. '+kinds5[rounds[at+1].kind][1]+'</p><div class="row"><button class="primary" onclick="nextRound()">Ronda seguinte →</button><button onclick="training()">Parar por aqui</button></div>');return}
+let rows=kinds5.map(([title],k)=>{let mine=scores.filter((_,j)=>rounds[j].kind===k);return '<tr><th scope="row">'+title+'</th><td>'+Math.floor(100*mine.reduce((t,r)=>t+r.chars,0)/mine.reduce((t,r)=>t+r.chars+r.miss,0))+'%</td></tr>'}).join('');
+openBox('Treino concluído','<p>'+text+'</p><table><tr><th scope="col">Forma</th><th scope="col">Precisão</th></tr>'+rows+'</table><div class="row">'+(n<=nextLevel()?'<button class="primary" onclick="enter('+n+')">Voltar à sala</button>':'')+'<button onclick="focus6('+n+','+i+')">Treinar outra vez</button><button onclick="training()">Treino</button></div>')}
 function showPrompt(){
 let cell=(wide)=>{let e=document.createElement('span');e.className=wide?'space':'';$('prompt').append(e);let w=e.getBoundingClientRect().width;e.remove();return w},narrow=cell(false),wide=cell(true),room=$('prompt').clientWidth-25;
 let j=sections6.findIndex(o=>pos<o.b);if(j<0)j=sections6.length-1;
-if(!mode)tell(j);
+if(!mode||mode===repair6)tell(mode?fix:j);
 let {a:lo,b:hi}=sections6[j]||{a:0,b:line.length};
 if(P().comfort.word){
 let end=[...line.slice(pos,hi)].findIndex(c=>c==' '||c=='\n');
@@ -1104,6 +1260,8 @@ if(end>=0)hi=pos+end+1}
 let max=hi-lo,a=lo,fits=()=>[...line.slice(a,Math.min(hi,a+max))].reduce((t,c)=>t+(c==' '?wide:narrow),0)<=room;
 for(;max>3;max--){a=Math.max(lo,Math.min(pos-Math.floor(max*.27),hi-max));if(fits())break}
 $('steps6').innerHTML=sections6.map(({name},k)=>'<span '+(k===j?'aria-current="step"':'')+'>'+(pos>=sections6[k].b?'✓':k+1)+' '+name+'</span>').join('<i>›</i>');
+if(series)$('steps6').innerHTML='<b>Ronda '+(series.at+1)+' de '+series.rounds.length+'</b>'+kinds5.map(([name],k)=>'<span '+(k===series.rounds[series.at].kind?'aria-current="step"':'')+'>'+name+'</span>').join('<i>›</i>');
+if(mode===repair6)$('steps6').innerHTML=phaseNames(level).map((name,k)=>'<span '+(k===fix?'aria-current="step"':'')+'>'+(stepsOf(level)[k]?'✓':k+1)+' '+name+'</span>').join('<i>›</i>');
 $('prompt').replaceChildren();for(let i=a;i<Math.min(hi,a+max);i++){
 let s=document.createElement('span'),c=line[i];s.textContent=c==' '?'␣':c=='\n'?'↵':c;
 s.className=(i==pos?'now':i<pos?'done':'')+(c==' '?' space':'');$('prompt').append(s)}
@@ -1128,19 +1286,19 @@ function time(){return elapsed+(start===null?0:performance.now()-start)}
 function speed(){return pos>1?Math.round((pos-1)*12000/Math.max(500,time())):0}
 function focusGame(){if(!modal.open&&!finished)input.focus({preventScroll:true})}
 function begin(n=nextLevel(),special='',custom=''){
-applyComfort();level=n;mode=special;errors6=[];sections6=(!mode||mode==='Sala livre')?sections(n):[];quest=missions.findIndex(m=>m[2]===mode);bonus=hiddenRooms.some(a=>a[0]==mode);line=custom||L[n][2];pos=miss=streak=best=elapsed=stage=travel=0;finished=false;start=pending=null;shifts.clear();jump=-1000;
+applyComfort();level=n;mode=special;if(mode!=='Etapa livre')series=null;errors6=[];sections6=(!mode||mode==='Sala livre')?sections(n):[];quest=missions.findIndex(m=>m[2]===mode);bonus=hiddenRooms.some(a=>a[0]==mode);line=custom||L[n][2];pos=miss=streak=best=elapsed=stage=travel=0;finished=false;start=pending=null;shifts.clear();jump=-1000;
 modal.close();input.value='';$('toast').textContent='';marks=[];
 ghost=mode?null:P().echo[n];
 let times=P().runs.filter(r=>r.course===6&&!r.mode&&r.level==n&&!r.caught&&r.acc>=90).map(r=>r.ms);
 prior=times.length?Math.min(...times):0;hunt=(!mode||bonus)&&P().chase;
 resetChase();broken=false;
-$('switch').textContent=blood?'Lua de Sangue':hunt?'Perseguição':mode&&!bonus?'Treino livre':'Exploração';$('switch').classList.toggle('red',blood);
+$('switch').textContent=blood?'Lua de Sangue':hunt?'Perseguição':mode===repair6?'Exploração':mode&&!bonus?'Treino livre':'Exploração';$('switch').classList.toggle('red',blood);
 $('switch').classList.toggle('hot',hunt);
 landscape(Math.floor(n/6));
-$('clue').textContent=quest>=0?missions[quest][4]:mode===review6?'Revisão da sala '+(n+1)+' · '+L[n][1]:mode==='Sala livre'||mode==='Etapa livre'?L[n][1]:mode?'Olha para o ecrã. Sente F e J com os indicadores.':story[n][0];$('scene').dataset.step=mode?3:0;
-$('clue').onclick=quest>=0?()=>brief(quest):mode?help:diary;
-$('level').textContent=(quest>=0?'Missão · '+beasts[missions[quest][1]][0]:bonus?'Sala secreta':special?'Treino':'Sala '+String(n+1).padStart(2,'0')+' / 60')+'  ·  '+wings[Math.floor(n/6)];
-$('title').textContent=special||L[n][0];meters();showPrompt();guide();if(!welcome())focusGame()}
+$('clue').textContent=quest>=0?missions[quest][4]:mode===review6?'Revisão da sala '+(n+1)+' · '+L[n][1]:series?kinds5[series.rounds[series.at].kind][1]:mode==='Sala livre'?L[n][1]:mode?'Olha para o ecrã. Sente F e J com os indicadores.':story[n][0];if(!mode||mode!==repair6)$('scene').dataset.step=mode?3:0;
+$('clue').onclick=quest>=0?()=>brief(quest):mode&&mode!==repair6?help:diary;
+$('level').textContent=(quest>=0?'Missão · '+beasts[missions[quest][1]][0]:bonus?'Sala secreta':special&&special!==repair6?'Treino':'Sala '+String(n+1).padStart(2,'0')+' / 60')+'  ·  '+wings[Math.floor(n/6)];
+$('title').textContent=special===repair6||series?L[n][0]:special||L[n][0];meters();showPrompt();guide();if(!welcome())focusGame()}
 function restart(){begin(level,mode,line)}
 function enterVault(i){
 if(!P().stars[6*i])return;
@@ -1156,7 +1314,7 @@ let a=bag();
 openBox('Salas secretas','<p>Abre a primeira porta de cada ala para receberes uma chave permanente. Entra pela saída lateral e termina o desafio com 90% de precisão para recuperar uma relíquia.</p><blockquote>'+a.items.length+' de 10 relíquias · Abrigo de '+fmt(2000+100*a.items.length)+' por fuga. Cada relíquia acrescenta 0,1 s.</blockquote><div class="grid">'+hiddenRooms.map(([name,prize],i)=>'<button '+(P().stars[6*i]?'':'disabled')+' onclick="enterVault('+i+')"><span>'+name+'<br><small>'+(a.items.includes(i)?'★ '+prize:P().stars[6*i]?'Chave disponível':'Requer a sala '+(6*i+1))+'</small></span></button>').join('')+'</div><div class="row"><button onclick="journal()">Livro de monstros</button><button onclick="mapa()">Mansão</button><button onclick="resume()">Continuar</button></div>')}
 function routeButtons(pass,s,priorPrize){
 let w=wing(),item=hiddenRooms[w],info=noticed?'<p><button onclick="journal()">Nova página no livro de monstros →</button></p>':'';
-if(bonus)return info+(s?'<blockquote>'+(priorPrize?'Relíquia já recuperada':'Relíquia recuperada')+' · '+item[1]+'</blockquote>':'')+'<button class="primary" onclick="begin(nextLevel())">Voltar ao percurso</button> ';
+if(bonus)return info+(s?'<blockquote>'+(priorPrize?'Relíquia já recuperada':'Relíquia recuperada')+' · '+item[1]+'</blockquote>':'')+'<button class="primary" onclick="enter()">Voltar ao percurso</button> ';
 if(!pass)return info;
 return info+(level%6==0||level%6==5?'<blockquote>'+(level%6==0?'Chave obtida · '+wings[w]+' · ':'')+'Saída lateral disponível</blockquote><button onclick="enterVault('+w+')">'+item[0]+' →</button> ':'')}
 function settings(){
@@ -1268,8 +1426,8 @@ function freeze(){broken=true;elapsed=time();start=null;pending=null;stage=0;shi
 function openBox(title,html){
 modal.onkeydown=null;
 freeze();$('heading').textContent=title;$('body').innerHTML=html;$('close').hidden=false;
-if(!modal.open)modal.showModal();modal.scrollTop=0; if(finished)$('body').querySelector('button:not(:disabled)')?.focus({preventScroll:true})}
-function resume(){if(finished){begin();return}if($('prologue'))introduced=data.active;modal.close();if(welcome())return;guide();focusGame()}
+if(!modal.open)modal.showModal();modal.scrollTop=0; if(finished)($('body').querySelector('.primary')||$('body').querySelector('button:not(:disabled)'))?.focus({preventScroll:true})}
+function resume(){if(finished){enter();return}if($('prologue'))introduced=data.active;modal.close();if(welcome())return;guide();focusGame()}
 modal.addEventListener('cancel',e=>{e.preventDefault();resume()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!modal.open&&!finished&&start!==null)pause()});
 document.addEventListener('click',e=>{if(!modal.open&&!finished&&!e.target.closest('button,select,input'))focusGame()});
@@ -1296,32 +1454,38 @@ function finish(caughtNow=false){
 if(finished)return;
 freeze();finished=true;let ms=Math.round(elapsed),p=P(),a=Math.floor(pos*100/Math.max(1,pos+miss)),s=caughtNow?0:stars(a),pass=s>0&&!mode;
 if(!caughtNow){ms=marks.at(-1);elapsed=ms}
-let before=badges.map(b=>b[2]()),beat=!!(pass&&ghost&&Math.round(ms/10)<Math.round(ghost.at(-1)/10)),recordTime=pass&&prior&&Math.round(ms/10)<Math.round(prior/10);
+if(series){roundDone(a);return}
+let wasOpen=P().stars[level]>0,before=badges.map(b=>b[2]()),beat=!!(pass&&ghost&&Math.round(ms/10)<Math.round(ghost.at(-1)/10)),recordTime=pass&&prior&&Math.round(ms/10)<Math.round(prior/10);
 if(!mode&&!caughtNow){p.stars[level]=Math.max(s,p.stars[level]);p.echo[level]=marks}
+let opened=false;
+if(pass)delete p.steps[level];
+else if(!caughtNow&&!wasOpen){if(!mode)opened=keepSteps(parts6());else if(mode===repair6)opened=keepSteps([0,1,2].map(i=>i===fix?a:0))}
+let open=pass||opened;
 lost=caughtNow;reveal();let priorPrize=bag().items.includes(wing());
 if(bonus&&s&&!priorPrize)bag().items.push(wing());
-p.runs.push({date:Date.now(),course:6,parts:parts6(),level,mode,acc:a,ppm:speed(),best,miss,ms,hunt,caught:caughtNow,beat,foes:hunt?enemies.map(a=>a.id):[]});
+p.runs.push({date:Date.now(),course:6,parts:parts6(),level,mode,acc:a,ppm:speed(),best,miss,ms,hunt,caught:caughtNow,beat,foes:hunt?enemies.map(a=>a.id):[],...(opened&&{opened})});
 let won=quest>=0&&a>=95&&streak>=line.split(' ').at(-1).length;
 if(won){let id=missions[quest][1];if(!bag().seen.includes(id))bag().seen.push(id);if(!prizes().includes(quest))prizes().push(quest);p.light=quest}
 let awards=badges.filter((b,i)=>!before[i]&&b[2]());
 if(awards.length&&p.title<0)p.title=badges.indexOf(awards[0]);
 save();meters();
 if(quest>=0){if(won)fx(0);else fx(2,1.2,.6);missionResult(a,won);return}
-if(caughtNow)fx(1,.83);else if(s)fx(0,1.1);else fx(2,1.6,.37);
+if(caughtNow)fx(1,.83);else if(s||opened)fx(0,1.1);else fx(2,1.6,.37);
+let missing=!open&&!wasOpen&&!caughtNow&&(!mode||mode===repair6)?stepsPanel(level,mode?[0,1,2].map(i=>i===fix?a:undefined):parts6()):null;
 let plain=P().comfort.plain,last=level==L.length-1,delta=ghost?ms-ghost.at(-1):0;
-let captor=beasts[closest(ms).id][0];let message=caughtNow?'Quem te apanhou foi '+captor+'. Conseguiste '+pos+' de '+line.length+' acertos. Podes repetir sem limite de tempo.':!s?'Precisas de 90% de precisão. Experimenta abrandar.':s==3?'Uma travessia sem erros.':a+'% de precisão. '+(s==1?'Aos 95% ganhas duas estrelas.':'Falta pouco para uma travessia perfeita.');
-openBox(caughtNow?'Fim da perseguição':bonus&&s?'Sala secreta aberta!':pass?(last?'Escapaste da mansão!':'Porta aberta!'):mode?'Treino concluído':'A porta continua fechada',
-'<div class="big">'+(caughtNow?'':('★'.repeat(s)+'☆'.repeat(3-s)))+(plain?'':' '+precise(ms))+'</div><div class="row"><b>'+a+'% de precisão</b>'+(plain?'':'<b>'+speed()+' PPM</b><b>'+best+' em sequência</b>')+'</div><p>'+message+'</p>'+
+let captor=beasts[closest(ms).id][0];let message=caughtNow?'Quem te apanhou foi '+captor+'. Conseguiste '+pos+' de '+line.length+' acertos. Podes repetir sem limite de tempo.':opened?'Superaste as três etapas. Se quiseres mais estrelas, faz a sala completa de seguida.':missing?(mode?(s?'Etapa superada.':'Chegaste ao fim da etapa. Experimenta escrever mais devagar.'):'Chegaste ao fim da sala. O que fizeste bem fica guardado.'):mode===repair6?'Esta sala já está aberta.':!s&&!mode?'A porta já está aberta e as tuas estrelas mantêm-se. Experimenta escrever mais devagar.':!s?'Precisas de 90% de precisão. Experimenta abrandar.':s==3?'Uma travessia sem erros.':a+'% de precisão. '+(s==1?'Aos 95% ganhas duas estrelas.':'Falta pouco para uma travessia perfeita.');
+openBox(caughtNow?'Fim da perseguição':bonus&&s?'Sala secreta aberta!':open?(last?'Escapaste da mansão!':'Porta aberta!'):missing?(mode&&s?'Etapa superada':'A porta ainda não abriu'):mode?'Treino concluído':'Sala terminada',
+'<div class="big">'+(caughtNow||missing||mode===repair6&&!opened?'':opened?'★☆☆':('★'.repeat(s)+'☆'.repeat(3-s)))+(plain?'':' '+precise(ms))+'</div><div class="row"><b>'+a+'% de precisão</b>'+(plain?'':'<b>'+speed()+' PPM</b><b>'+best+' em sequência</b>')+'</div><p>'+message+'</p>'+
 (!caughtNow&&!mode&&!plain?'<p>'+(recordTime?'Novo recorde! ':'')+((pass||prior)?'Melhor tempo · '+precise(pass?Math.min(prior||ms,ms):prior):'')+(ghost?'<br>Eco anterior · '+precise(ghost.at(-1))+' · '+(Math.round(ms/10)==Math.round(ghost.at(-1)/10)?'empate':precise(Math.abs(delta))+(delta<0?' a menos':' a mais')):'')+'</p>':'')+
-beatText(pass)+result6()+
+beatText(open)+(missing?missing.html:mode===repair6?'':result6())+
 (awards.length?'<p><b>★ '+awards.map(b=>b[0]).join(' · ')+'</b></p>':'')+
-'<div class="row">'+(pass&&!last?'<button class="primary" onclick="begin(level+1)">Sala seguinte →</button>':'')+routeButtons(pass,s,priorPrize)+'<button onclick="restart()">'+(mode||caughtNow?'Repetir':'Correr contra o eco')+'</button>'+(caughtNow?'<button onclick="setChase(false)">Sem limite</button>':'')+'<button onclick="training()">Treino</button><button onclick="mapa()">Mansão</button><button onclick="trophies()">Troféus</button></div>')}
+'<div class="row">'+(missing?missing.button:'')+(open&&!last?'<button class="primary" onclick="enter(level+1)">Sala seguinte →</button>':'')+routeButtons(open,s,priorPrize)+(missing?'<button onclick="focus6('+level+','+missing.next+')">Treinar esta etapa</button>':'')+(mode===repair6||missing?'<button onclick="begin(level)">Fazer a sala completa</button>':'<button onclick="restart()">'+(mode||caughtNow?'Repetir':'Correr contra o eco')+'</button>')+(caughtNow?'<button onclick="setChase(false)">Sem limite</button>':'')+(missing?'':'<button onclick="training()">Treino</button>')+'<button onclick="mapa()">Mansão</button>'+(missing?'':'<button onclick="trophies()">Troféus</button>')+'</div>')}
 function mapa(){
 let s='<div class="row"><button onclick="diary()">Diário</button><button onclick="requests()">Missões</button><button onclick="vaults()">Salas secretas · '+bag().items.length+'/10</button><button onclick="journal()">Livro de monstros</button></div><p>Abre cada porta com 90% de precisão. Aos 95% ganhas duas estrelas e aos 100% ganhas três. No fim de cada ala descobres uma pista.</p>';
 wings.forEach((name,z)=>{
 s+='<details '+(Math.floor(nextLevel()/6)==z?'open':'')+'><summary>'+name+' · '+P().stars.slice(z*6,z*6+6).filter(Boolean).length+'/6</summary><div class="grid">';
 for(let i=z*6;i<z*6+6;i++){
-let a=P().stars[i],locked=i>nextLevel();s+='<button '+(locked?'disabled':i==nextLevel()?'class="sel"':'')+' onclick="begin('+i+')">'+(i+1)+'. '+L[i][0]+' <span>'+(locked?'–':a?'★'.repeat(a):'→')+'</span></button>'}s+='</div>'+(P().stars[z*6+5]?'<blockquote class="tale">'+story[z*6+5][3]+'</blockquote>':'')+'</details>'});
+let a=P().stars[i],locked=i>nextLevel();s+='<button '+(locked?'disabled':i==nextLevel()?'class="sel"':'')+' onclick="enter('+i+')">'+(i+1)+'. '+L[i][0]+' <span>'+(locked?'–':a?'★'.repeat(a):'→')+'</span></button>'}s+='</div>'+(P().stars[z*6+5]?'<blockquote class="tale">'+story[z*6+5][3]+'</blockquote>':'')+'</details>'});
 openBox('Mansão · '+rooms()+' / 60',s+'<button onclick="training()">Treinar qualquer sala</button>')}
 function weak(){
 return Object.entries(P().keys).filter(([,a])=>a[1]).sort(([,a],[,b])=>b[1]/(b[0]+b[1]+2)-a[1]/(a[0]+a[1]+2)).map(([k])=>k)}
@@ -1374,7 +1538,7 @@ let plan=new Map();
 for(let r of P().runs){
  if(r.course!==6||r.caught)continue;
  let entry=plan.get(r.level);
- if(!entry&&!r.mode&&r.acc>=90){plan.set(r.level,{n:r.level,due:r.date+day6,step:0,last:r.acc});continue}
+ if(!entry&&(!r.mode||r.opened)&&r.acc>=90){plan.set(r.level,{n:r.level,due:r.date+day6,step:0,last:r.acc});continue}
  if(!entry||r.mode!==review6)continue;
  if(r.acc<90)entry.step=0;
  else if(r.date>=entry.due)entry.step=Math.min(3,entry.step+1);
@@ -1415,7 +1579,7 @@ let pairs=letters.flatMap(a=>letters.map(b=>a+b)).filter(k=>groupOf(k)==i);
 let k=chosen||reports()[i].ranked.find(([v])=>pairs.includes(v))?.[0]||pairs.find(k=>L.slice(0,n+1).some(l=>l[2].includes(k)))||pairs[0];
 let [j,s]=context6(k);
 begin(j,handNames[i],s)}
-const modes=['Revisão à medida','Memória dos dedos','Oficina de acentos','Sinais e símbolos','Horas e datas','Sala livre','Treino de uma tecla',...handNames,...hiddenRooms.map(a=>a[0]),...missions.map(m=>m[2]),review6,'Etapa livre'];
+const modes=['Revisão à medida','Memória dos dedos','Oficina de acentos','Sinais e símbolos','Horas e datas','Sala livre','Treino de uma tecla',...handNames,...hiddenRooms.map(a=>a[0]),...missions.map(m=>m[2]),review6,'Etapa livre',repair6];
 function practice(i,k=''){
 let n=nextLevel(),s='';
 if(i==0||i==6){
@@ -1454,7 +1618,7 @@ function profiles(){
 let p=P();
 openBox('Perfis locais','<p>Ao mudar de perfil, começas uma nova tentativa.</p><div class="grid">'+data.players.map((a,i)=>'<button class="'+(i==data.active?'sel':'')+'" onclick="choose('+i+')"><span>'+ (i+1)+' · '+escapeText(nick(i))+'<br><small>'+a.stars.filter(Boolean).length+'/60 salas'+(a.title>=0?' · '+badges[a.title][0]:'')+'</small></span></button>').join('')+'<button onclick="choose(data.players.length)">+ Novo perfil</button></div><label for="alias">Alcunha deste perfil</label><div class="row"><input id="alias" maxlength="18" placeholder="Até 18 carateres"><button onclick="renamePlayer()">Guardar alcunha</button></div><small>Inventa uma alcunha. Não uses o teu nome verdadeiro.</small><p id="notice" role="status"></p><div style="display:flex;align-items:center;gap:15px;margin-top:12px"><canvas id="portrait" width="72" height="74" style="border-radius:11px;width:108px;flex-shrink:0;background:#312740"></canvas><div><h3 style="margin:0">Lume · Arquivo da mansão</h3><small>Na bolsa vão as plantas da casa, um pau de giz e as relíquias que recuperaste. A vela ajuda a encontrar as passagens.</small></div></div><h3>Colete de Lume</h3><div class="grid">'+['Âmbar','Turquesa','Coral','Violeta','Azul','Marfim'].map((a,i)=>'<button class="swatch '+(p.skin==i?'sel':'')+'" onclick="skin('+i+')"><span style="background:'+fabrics[i]+'"></span>'+a+(p.skin==i?' ✓':'')+'</button>').join('')+'</div><button onclick="trophies()">Escolher título</button><h3>Histórico</h3><p>Os dados ficam neste navegador e quem o usar pode vê-los. Incluem alcunhas, resultados, data e hora das sessões, erros por tecla e ritmo de escrita. O ficheiro exportado inclui todos os perfis. A importação acrescenta perfis. Também aceita o histórico do Salto e mantém os níveis antigos num arquivo separado.</p><div class="row"><button onclick="backup()">Exportar .json</button><button onclick="$(\'file\').click()">Importar .json</button>'+(storedKeys(unreadablePrefix).length?'<button onclick="downloadUnreadable()">Descarregar cópia ilegível</button>':'')+'</div><p id="result" role="status"></p><h3>Apagar dados</h3><div class="row"><button onclick="confirmDeleteProfile()">Apagar este perfil</button><button onclick="confirmDeleteAll()">Apagar tudo</button></div>');
 hero($('portrait').getContext('2d'),35,68,1);$('alias').value=p.name;$('alias').onkeydown=e=>{if(e.key=='Enter')renamePlayer()}}
-function choose(i){let adding=i==data.players.length;if(adding)data.players.push(fresh());data.active=i;save();begin();if(adding){profiles();$('alias').focus()}}
+function choose(i){let adding=i==data.players.length;if(adding)data.players.push(fresh());data.active=i;save();enter();if(adding){profiles();$('alias').focus()}}
 function renamePlayer(){P().name=$('alias').value.trim();save();meters();profiles();$('notice').textContent='Alcunha guardada.'}
 function skin(i){let value=$('alias').value,offset=modal.scrollTop;P().skin=i;save();profiles();$('alias').value=value;modal.scrollTop=offset}
 function download(text,name){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
@@ -1496,6 +1660,10 @@ if(p.album!==undefined)check(p.album&&indices(p.album.seen,9)&&indices(p.album.i
 let c={...calmDefaults(),...p.comfort};
 check([c.size,c.space].every(n=>num(n)&&n<3)&&typeof c.font=='string'&&Object.hasOwn(fonts,c.font)&&[c.word,c.plain,c.tips,c.calm].every(flag));
 p.comfort={size:c.size,space:c.space,font:c.font,word:c.word,plain:c.plain,tips:c.tips,calm:c.calm};
+let steps=p.steps??{};
+check(typeof steps=='object'&&!Array.isArray(steps)&&Object.entries(steps).every(([k,v])=>/^\d+$/.test(k)&&+k<L.length&&Array.isArray(v)&&v.length===3&&v.every(n=>n===0||num(n)&&n>=90&&n<=100)));
+p.steps=Object.fromEntries(Object.entries(steps).filter(([k])=>!p.stars[k]));
+for(let r of p.runs)check(r.opened===undefined||flag(r.opened));
 for(let r of p.runs)if(r.foes!==undefined)check(indices(r.foes,9));
 check(starsOK(p.legacyStars));p.legacy.forEach(r=>history(r,true));return p});
 let volume=d.volume??1,theme=d.theme??'noite';
@@ -1527,7 +1695,7 @@ openBox('Como jogar',`<div class="look">
 <div class="steps"><kbd>␣</kbd> Espaço <kbd>↵</kbd> Enter <kbd>Esc</kbd> Pausa</div>
 <p>Cada acerto move Lume. Se falhares, corrige a mesma letra. Abres a porta com 90% de precisão. Começa em Exploração para teres tempo de pensar.</p>
 <details><summary>Acentos, Shift e teclado PT-PT</summary><p>Para Á, toca em ´, larga e usa o Shift direito com A. Para ê, usa Shift esquerdo com ~, larga as duas teclas e escreve e. Para @, usa ${data.mac?'Option (⌥)':'Alt Gr'} + 2.</p><p>Ativa Português (Portugal) no sistema. O jogo verifica a posição das teclas. Só tu sabes que dedos usaste.</p><div class="row"><button class="${!data.mac?'sel':''}" onclick="platform(false)">PC · Windows ou Linux</button><button class="${data.mac?'sel':''}" onclick="platform(true)">Mac</button></div></details>
-<h3>4 · Faz crescer as palavras</h3><div class="steps"><kbd>sa</kbd> → <kbd>sal</kbd> → <kbd>sala</kbd> → <kbd>a sala da fada</kbd></div><p>O espaço no fim de uma etapa abre a seguinte. No final da sala, escolhe a etapa que queres repetir. Em Treino, a revisão espaçada propõe uma variante no dia seguinte.</p><p>Faz uma pausa a cada poucas salas. Ao regressares, começa outra vez pelos relevos.</p><div class="row"><button onclick="settings()">Modos de jogo</button><button class="primary" onclick="resume()">Continuar</button></div>`);
+<h3>4 · Faz crescer as palavras</h3><div class="steps"><kbd>sa</kbd> → <kbd>sal</kbd> → <kbd>sala</kbd> → <kbd>a sala da fada</kbd></div><p>O espaço no fim de uma etapa abre a seguinte. Se a porta não abrir, as etapas com 90% ficam guardadas e repetes só o que falta. Em Treino, a revisão espaçada propõe uma variante no dia seguinte.</p><p>Faz uma pausa a cada poucas salas. Ao regressares, começa outra vez pelos relevos.</p><div class="row"><button onclick="settings()">Modos de jogo</button><button class="primary" onclick="resume()">Continuar</button></div>`);
 let seq='fjfj',i=0;
 modal.onkeydown=e=>{
 if(!$('demo')){modal.onkeydown=null;return}
@@ -1546,5 +1714,5 @@ window.addEventListener('storage',e=>{
 if(e.key!==storage&&e.key!==null)return;
 try{data=e.newValue?valid(JSON.parse(e.newValue)):emptyData();applyTheme();keyboard();audioButton();begin()}
 catch{if(e.newValue)keepUnreadable(e.newValue)}});
-applyTheme();keyboard();audioButton();begin();fit();if(!$('warning').textContent)save();frame=requestAnimationFrame(paint);
+applyTheme();keyboard();audioButton();enter();fit();if(!$('warning').textContent)save();frame=requestAnimationFrame(paint);
 </script></html>
